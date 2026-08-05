@@ -85,10 +85,17 @@ div.sourceCode pre code span:empty {
 <img src="logo.png" class="logo" alt=""><h1 id="bluertopo">bluertopo<a class="anchor" aria-label="anchor" href="#bluertopo"></a>
 </h1>
 </div>
-<p><a href="https://github.com/el-cordero/bluer-topo/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/el-cordero/bluer-topo/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://github.com/el-cordero/bluer-topo/actions/workflows/pkgdown.yaml" class="external-link"><img src="https://github.com/el-cordero/bluer-topo/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a> <a href="https://github.com/el-cordero/bluer-topo/blob/main/LICENSE.md" class="external-link"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a></p>
+<p><a href="https://github.com/el-cordero/bluer-topo/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/el-cordero/bluer-topo/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://github.com/el-cordero/bluer-topo/actions/workflows/pkgdown.yaml" class="external-link"><img src="https://github.com/el-cordero/bluer-topo/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a> <a href="https://CRAN.R-project.org/package=bluertopo" class="external-link"><img src="https://www.r-pkg.org/badges/version/bluertopo" alt="CRAN status"></a> <a href="https://github.com/el-cordero/bluer-topo/blob/main/LICENSE.md" class="external-link"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a></p>
 <p><code>bluertopo</code> discovers, downloads, verifies, and opens National Oceanic and Atmospheric Administration (NOAA) BlueTopo bathymetry for an area of interest using <code>terra</code>. The package keeps source GeoTIFF and RAT sidecar files intact by default, records query and catalog provenance, and makes native source-resolution choices explicit.</p>
 <p>BlueTopo is not for navigation. This package performs no vertical-datum conversion and is not affiliated with, endorsed by, or supported by NOAA.</p>
 <p>Reference: NOAA, <a href="https://nauticalcharts.noaa.gov/data/bluetopo.html" class="external-link">BlueTopo</a> and <a href="https://nauticalcharts.noaa.gov/data/bluetopo_specs.html" class="external-link">BlueTopo specifications</a>.</p>
+<div class="section level2">
+<h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
+</h2>
+<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"bluertopo"</span><span class="op">)</span></span></code></pre></div>
+<p>For the development version, use <code>pak::pak("el-cordero/bluer-topo")</code>.</p>
+</div>
 <div class="section level2">
 <h2 id="new-york-harbor-example">New York Harbor example<a class="anchor" aria-label="anchor" href="#new-york-harbor-example"></a>
 </h2>
@@ -125,7 +132,7 @@ BlueTopo bathymetry for New York Harbor, displayed with hillshade, contours, and
 <div class="section level2">
 <h2 id="basic-workflow">Basic workflow<a class="anchor" aria-label="anchor" href="#basic-workflow"></a>
 </h2>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://el-cordero.github.io/bluer-topo/">bluertopo</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">aoi</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rspatial.github.io/terra/reference/vect.html" class="external-link">vect</a></span><span class="op">(</span><span class="st">"my_area.gpkg"</span><span class="op">)</span></span>
@@ -166,7 +173,7 @@ BlueTopo bathymetry for New York Harbor, displayed with hillshade, contours, and
 <div class="section level2">
 <h2 id="provenance-workflow">Provenance workflow<a class="anchor" aria-label="anchor" href="#provenance-workflow"></a>
 </h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/bluertopo.html">bluertopo</a></span><span class="op">(</span><span class="va">aoi</span>, details <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">result</span><span class="op">$</span><span class="va">tiles</span></span>
