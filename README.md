@@ -5,6 +5,8 @@
 
 [![R-CMD-check](https://github.com/el-cordero/bluer-topo/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/el-cordero/bluer-topo/actions/workflows/R-CMD-check.yaml)
 [![pkgdown](https://github.com/el-cordero/bluer-topo/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/el-cordero/bluer-topo/actions/workflows/pkgdown.yaml)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/bluertopo)](https://CRAN.R-project.org/package=bluertopo)
 [![License:
 MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/el-cordero/bluer-topo/blob/main/LICENSE.md)
 
@@ -22,9 +24,11 @@ specifications](https://nauticalcharts.noaa.gov/data/bluetopo_specs.html).
 ## Installation
 
 ``` r
-# install.packages("pak")
-pak::pak("el-cordero/bluer-topo")
+install.packages("bluertopo")
 ```
+
+To install the development version from GitHub, use
+`pak::pak("el-cordero/bluer-topo")`.
 
 ## Define an area of interest
 

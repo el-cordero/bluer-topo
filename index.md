@@ -2,6 +2,7 @@
 
 [![R-CMD-check](https://github.com/el-cordero/bluer-topo/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/el-cordero/bluer-topo/actions/workflows/R-CMD-check.yaml)
 [![pkgdown](https://github.com/el-cordero/bluer-topo/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/el-cordero/bluer-topo/actions/workflows/pkgdown.yaml)
+[![CRAN status](https://www.r-pkg.org/badges/version/bluertopo)](https://CRAN.R-project.org/package=bluertopo)
 [![License:
 MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/el-cordero/bluer-topo/blob/main/LICENSE.md)
 
@@ -19,6 +20,14 @@ Reference: NOAA,
 [BlueTopo](https://nauticalcharts.noaa.gov/data/bluetopo.html) and
 [BlueTopo
 specifications](https://nauticalcharts.noaa.gov/data/bluetopo_specs.html).
+
+## Installation
+
+``` r
+install.packages("bluertopo")
+```
+
+For the development version, use `pak::pak("el-cordero/bluer-topo")`.
 
 ## New York Harbor example
 
