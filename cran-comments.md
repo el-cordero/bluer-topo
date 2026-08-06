@@ -1,6 +1,16 @@
 ## Resubmission
 
-This is a resubmission. In this version I have:
+This is a resubmission following CRAN checks for version 0.0.1. In version
+0.0.2, I have:
+
+- changed the default cache selection so that, when R's configured temporary
+  directory is nested inside the user's home directory on a non-Windows
+  system, `bluertopo` instead uses a session-specific directory under `/tmp`.
+
+The default cache remains session-temporary and package-owned. Explicit cache
+locations are unchanged.
+
+The changes made for the initial submission were:
 
 - expanded NOAA as "National Oceanic and Atmospheric Administration (NOAA)"
   on first use in the `Description` field;

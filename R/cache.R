@@ -13,10 +13,33 @@
 bluertopo_cache_dir <- function() {
   path <- getOption("bluertopo.cache_dir", NULL)
   if (is.null(path) || !nzchar(path)) {
-    path <- file.path(tempdir(), "bluertopo-cache")
+    path <- .bt_default_cache_dir()
   }
   .bt_normalize_path(path, must_work = FALSE)
 }
+
+.bt_default_cache_dir <- local({
+  fallback_cache <- NULL
+
+  function() {
+    temp_root <- .bt_normalize_path(tempdir(), must_work = TRUE)
+    home <- .bt_normalize_path("~", must_work = TRUE)
+    temp_is_in_home <- identical(temp_root, home) || startsWith(temp_root, paste0(home, "/"))
+
+    if (temp_is_in_home && .Platform$OS.type != "windows" &&
+          dir.exists("/tmp") && isTRUE(file.access("/tmp", 2L) == 0L)) {
+      if (is.null(fallback_cache)) {
+        fallback_cache <<- file.path(
+          tempfile("bluertopo-session-", tmpdir = "/tmp"),
+          "bluertopo-cache"
+        )
+      }
+      return(fallback_cache)
+    }
+
+    file.path(temp_root, "bluertopo-cache")
+  }
+})
 
 #' Clear package-owned cache content
 #'

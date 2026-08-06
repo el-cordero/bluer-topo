@@ -1,6 +1,6 @@
 Package: bluertopo
 Title: Download and Extract BlueTopo Bathymetry with Terra
-Version: 0.0.1
+Version: 0.0.2
 Authors@R: c(
     person("Elvin", "Cordero", email = "elvin.cordero@seamountgeo.com", role = c("aut", "cre", "cph"))
   )
