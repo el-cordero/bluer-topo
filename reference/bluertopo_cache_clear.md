@@ -32,7 +32,7 @@ A one-row data frame with `cache_dir`, `removed_files`, and
 ``` r
 bluertopo_cache_clear(confirm = TRUE)
 #> <bluertopo_cache_clear>
-#>   cache_dir: /tmp/RtmpI5NSWb/bluertopo-cache 
+#>   cache_dir: /tmp/RtmpjkqpbS/bluertopo-cache 
 #>   removed_files: 11 
 #>   removed_bytes: 16394846 
 ```
