@@ -1,20 +1,16 @@
-# Mixed grids and output grid
+# Combine tiles on different grids
 
-This example uses BlueTopo source tiles from the National Bathymetric
-Source catalog. The build verifies the downloaded assets and records
-their source metadata.
+This page was built from BlueTopo tiles downloaded and verified when the
+site was built.
 
-New York Harbor is the primary public AOI for the examples, but its
-current small plan is a compatible 4 m grid. This example uses BlueTopo
-tiles covering Key West and Boca Chica Channel because the documented
-secondary AOI currently intersects 4 m and 8 m source grids and
-therefore demonstrates mixed native-grid behavior.
+The New York Harbor area currently falls on a single 4 m grid, so this
+page uses Key West and Boca Chica Channel, where 4 m and 8 m tiles meet.
 
-Mixed native grids are preserved unless the user asks for a single
-output grid. `combine = "single"` needs an explicit output grid when
-native grids are incompatible. Resampled uncertainty values are not
-original source cells, and contributor resampling must be
-nearest-neighbor.
+bluertopo keeps tiles on different grids separate unless you ask for one
+output grid. `combine = "single"` needs `output_crs` and
+`output_resolution` when the grids differ. After resampling, uncertainty
+no longer holds the original source values, and contributor IDs are
+resampled by nearest neighbour only.
 
 ## Example area
 

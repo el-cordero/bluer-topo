@@ -1,4 +1,4 @@
-# Resolution policies
+# Choosing a resolution
 
 BlueTopo tile metadata records each source tile’s native cell size.
 Smaller meter values mean finer source detail. In `bluertopo`,

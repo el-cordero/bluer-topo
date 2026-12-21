@@ -11,14 +11,14 @@ Source:
 [`inst/CITATION`](https://github.com/el-cordero/bluer-topo/blob/main/inst/CITATION)
 
 Cordero E (2026). *bluertopo: Download and extract NOAA BlueTopo
-bathymetry with terra*. R package version 0.0.1,
+bathymetry with terra*. R package version 0.0.3,
 <https://el-cordero.github.io/bluer-topo/>.
 
     @Manual{,
       title = {bluertopo: Download and extract NOAA BlueTopo bathymetry with terra},
       author = {Elvin Cordero},
       year = {2026},
-      note = {R package version 0.0.1},
+      note = {R package version 0.0.3},
       url = {https://el-cordero.github.io/bluer-topo/},
     }
 

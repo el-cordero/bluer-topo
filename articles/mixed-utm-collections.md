@@ -1,4 +1,4 @@
-# Mixed UTM zones and terra collections
+# Tiles in more than one UTM zone
 
 BlueTopo is published as source tiles. Adjacent tiles can differ in CRS,
 native cell size, origin, alignment, or delivery date. `bluertopo`
@@ -58,7 +58,7 @@ single <- bluertopo(
   combine = "single",
   resampling = c(
     elevation = "bilinear",
-    uncertainty = "bilinear",
+    uncertainty = "max",
     contributor = "near"
   )
 )

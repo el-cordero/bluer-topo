@@ -76,7 +76,11 @@ bluertopo_download(
 - verify:
 
   A character scalar download-verification mode: `"sha256"` (default),
-  `"size"`, or `"none"`. `"none"` is explicitly unverified.
+  `"size"`, or `"none"`. `"sha256"` compares each file with the checksum
+  published in the BlueTopo tile scheme. `"size"` compares each file's
+  byte count with the size the BlueTopo bucket reports for the same
+  object, which catches truncated transfers but not corrupted content.
+  `"none"` is explicitly unverified.
 
 - workers:
 
@@ -130,6 +134,14 @@ Important columns include `tile_id`, `asset_type`, `source_url`,
 checksums, attempts, and any recorded error. CSV and JSON copies are
 written below `path` unless `dry_run = TRUE`.
 
+## Concurrent sessions
+
+Downloads and catalog refreshes take a lock in the cache so that two R
+sessions do not write the same file. A session waits up to
+`getOption("bluertopo.lock_timeout_seconds", 600)` seconds for another
+session's lock before giving up; raise the option when large tiles are
+downloaded over slow connections.
+
 ## AOI inputs
 
 `aoi` must resolve to polygon or multipolygon geometry with a known
@@ -173,6 +185,6 @@ files <- bluertopo_download(
   aoi,
   path = file.path(tempdir(), "bluertopo-downloads")
 )
-#> Downloading BlueTopo tile scheme `BlueTopo_Tile_Scheme_20260626_132625.gpkg`.
+#> Downloading BlueTopo tile scheme `BlueTopo_Tile_Scheme_20261218_152446.gpkg`.
 # }
 ```

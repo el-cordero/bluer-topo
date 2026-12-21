@@ -1,21 +1,22 @@
 # Package index
 
-## Core workflows
+## Get BlueTopo data
 
-Discover, download, and open BlueTopo assets.
+Find the tiles that cover an area, download them, and open them as terra
+rasters.
 
 - [`bluertopo()`](https://el-cordero.github.io/bluer-topo/reference/bluertopo.md)
   : Download and extract NOAA BlueTopo bathymetry
+- [`bluertopo_tiles()`](https://el-cordero.github.io/bluer-topo/reference/bluertopo_tiles.md)
+  : Discover BlueTopo tiles intersecting an AOI
 - [`bluertopo_download()`](https://el-cordero.github.io/bluer-topo/reference/bluertopo_download.md)
   : Download original NOAA BlueTopo assets for an AOI
 - [`bluertopo_tile_polygons()`](https://el-cordero.github.io/bluer-topo/reference/bluertopo_tile_polygons.md)
   : Retrieve all BlueTopo tile polygons
-- [`bluertopo_tiles()`](https://el-cordero.github.io/bluer-topo/reference/bluertopo_tiles.md)
-  : Discover BlueTopo tiles intersecting an AOI
 
-## Policies and cache
+## Resolution and cache
 
-Configure native-resolution selection and package cache behavior.
+Choose which native resolutions to use and manage downloaded files.
 
 - [`bluertopo_resolution()`](https://el-cordero.github.io/bluer-topo/reference/bluertopo_resolution.md)
   : Construct a BlueTopo native-resolution policy

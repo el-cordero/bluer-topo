@@ -1,4 +1,4 @@
-# Get BlueTopo
+# Get started with bluertopo
 
 [`bluertopo()`](https://el-cordero.github.io/bluer-topo/reference/bluertopo.md)
 is the main workflow for opening BlueTopo source bathymetry with

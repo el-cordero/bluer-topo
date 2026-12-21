@@ -1,18 +1,13 @@
-# Extract elevation with terra
+# Open elevation with terra
 
-This example uses BlueTopo source tiles from the National Bathymetric
-Source catalog. The build verifies the downloaded assets and records
-their source metadata.
-
-This example uses BlueTopo tiles covering New York Harbor. The workflow
-demonstrates tile discovery, checksum-verified asset retrieval, and
-file-backed raster access with `terra`. Raster Attribute Table (RAT)
-sidecars are retained with the source GeoTIFF assets.
+This page was built from BlueTopo tiles downloaded and verified when the
+site was built.
 
 [`bluertopo()`](https://el-cordero.github.io/bluer-topo/reference/bluertopo.md)
-returns terra objects and, with `details = TRUE`, exposes selected
-tiles, downloads, query metadata, provenance, and coverage diagnostics.
-Normal native extraction does not intentionally resample.
+downloads, verifies, and opens the tiles in one call and returns a terra
+raster at the tiles’ native resolution. With `details = TRUE` it also
+returns the selected tiles, download records, query, provenance, and
+coverage. It does not resample unless you ask for an output grid.
 
 ## Example area
 
@@ -59,10 +54,10 @@ result <- bluertopo(
 
 | Field                 | Value                                     |
 |:----------------------|:------------------------------------------|
-| Catalog               | BlueTopo_Tile_Scheme_20260626_132625.gpkg |
-| Catalog last modified | 2026-06-26T17:35:52.000Z                  |
-| Package version       | 0.0.1                                     |
-| Planned download (MB) | 9.657                                     |
+| Catalog               | BlueTopo_Tile_Scheme_20261218_152446.gpkg |
+| Catalog last modified | 2026-12-18T20:43:39.000Z                  |
+| Package version       | 0.0.3                                     |
+| Planned download (MB) | 9.648                                     |
 
 ## Elevation preview
 

@@ -1,4 +1,4 @@
-# Layers, contributor values, and RAT metadata
+# Elevation, uncertainty, and contributor layers
 
 BlueTopo source GeoTIFFs currently include elevation, vertical
 uncertainty, and contributor/source identifier bands. `bluertopo`

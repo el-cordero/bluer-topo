@@ -1,13 +1,12 @@
-# Download original assets
+# Download and verify source files
 
-This example uses BlueTopo source tiles from the National Bathymetric
-Source catalog. The build verifies the downloaded assets and records
-their source metadata.
+This page was built from BlueTopo tiles downloaded and verified when the
+site was built.
 
-This example uses BlueTopo tiles covering New York Harbor. The workflow
-demonstrates tile discovery, checksum-verified asset retrieval, and
-file-backed raster access with `terra`. Raster Attribute Table (RAT)
-sidecars are retained with the source GeoTIFF assets.
+[`bluertopo_download()`](https://el-cordero.github.io/bluer-topo/reference/bluertopo_download.md)
+saves the original GeoTIFFs and their raster attribute table (RAT)
+files, checks each against NOAA’s SHA-256 checksum, and writes a record
+of every file.
 
 ## Example area
 
@@ -30,10 +29,10 @@ manifest <- bluertopo_download(
 
 | Tile ID | Asset | Source file | Status | Verification | Verified | Size (MB) | SHA-256 | Attempts |
 |:---|:---|:---|:---|:---|:---|---:|:---|---:|
-| BH4XC5FK | GeoTIFF | BlueTopo_BH4XC5FK_20260624.tiff | Reused and verified | sha256 | Yes | 5.393 | 878be33a85f5 | 0 |
-| BH4XC5FK | RAT | BlueTopo_BH4XC5FK_20260624.tiff.aux.xml | Reused and verified | sha256 | Yes | 0.104 | 21405b45e162 | 0 |
-| BH4XD5FK | GeoTIFF | BlueTopo_BH4XD5FK_20260624.tiff | Reused and verified | sha256 | Yes | 4.093 | 35174b851869 | 0 |
-| BH4XD5FK | RAT | BlueTopo_BH4XD5FK_20260624.tiff.aux.xml | Reused and verified | sha256 | Yes | 0.067 | 59814a3e330c | 0 |
+| BH4XD5FK | GeoTIFF | BlueTopo_BH4XD5FK_20261130.tiff | Reused and verified | sha256 | Yes | 4.081 | 584883b68da9 | 0 |
+| BH4XD5FK | RAT | BlueTopo_BH4XD5FK_20261130.tiff.aux.xml | Reused and verified | sha256 | Yes | 0.068 | 2daf38ba1b10 | 0 |
+| BH4XC5FK | GeoTIFF | BlueTopo_BH4XC5FK_20261116.tiff | Reused and verified | sha256 | Yes | 5.394 | 892ee7e11457 | 0 |
+| BH4XC5FK | RAT | BlueTopo_BH4XC5FK_20261116.tiff.aux.xml | Reused and verified | sha256 | Yes | 0.104 | e65fe8074c69 | 0 |
 
 ## Reuse existing verified files
 
@@ -46,9 +45,9 @@ manifest <- bluertopo_download(
 | Manifest file | Exists | Bytes |
 |:---|:---|---:|
 | bluertopo-pkgdown-real-examples/downloads/new-york-harbor-upper-bay-2026-07-10/bluertopo-download-manifest.csv | Yes | 2441 |
-| bluertopo-pkgdown-real-examples/downloads/new-york-harbor-upper-bay-2026-07-10/bluertopo-download-manifest.json | Yes | 6655 |
-| downloads/new-york-harbor-upper-bay-2026-07-10/manifests/bluertopo-download-manifest-9d8d15e960090e3c.csv | Yes | 2441 |
-| downloads/new-york-harbor-upper-bay-2026-07-10/manifests/bluertopo-download-manifest-9d8d15e960090e3c.json | Yes | 6655 |
+| bluertopo-pkgdown-real-examples/downloads/new-york-harbor-upper-bay-2026-07-10/bluertopo-download-manifest.json | Yes | 6712 |
+| downloads/new-york-harbor-upper-bay-2026-07-10/manifests/bluertopo-download-manifest-70e8134f1abc930a.csv | Yes | 2441 |
+| downloads/new-york-harbor-upper-bay-2026-07-10/manifests/bluertopo-download-manifest-70e8134f1abc930a.json | Yes | 6712 |
 
 ## Source domain summary
 

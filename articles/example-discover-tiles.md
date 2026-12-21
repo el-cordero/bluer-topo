@@ -1,15 +1,12 @@
-# Discover tiles and coverage
+# Find tiles for an area
 
-This example uses BlueTopo source tiles from the National Bathymetric
-Source catalog. The build verifies the downloaded assets and records
-their source metadata.
+This page was built from BlueTopo tiles downloaded and verified when the
+site was built.
 
-This example uses BlueTopo tiles covering New York Harbor. The workflow
-demonstrates tile discovery, checksum-verified asset retrieval, and
-file-backed raster access with `terra`.
-
-Coverage is geometric tile-index coverage rather than a data-quality
-measure.
+[`bluertopo_tiles()`](https://el-cordero.github.io/bluer-topo/reference/bluertopo_tiles.md)
+finds the BlueTopo tiles that intersect an area without downloading any
+rasters. Coverage here is the share of the area that falls inside tile
+footprints; it says nothing about data quality.
 
 ## Example area
 
@@ -27,8 +24,8 @@ tiles <- bluertopo_tiles(
 
 | Tile ID | Resolution (m) | UTM zone | Delivery date | Intersection area (m²) | Tile intersected (%) | Selection rank | Selection | Coverage fallback | GeoTIFF URL | RAT URL |
 |:---|---:|:---|:---|---:|---:|---:|:---|:---|:---|:---|
-| BH4XC5FK | 4 | 18 | 2026-06-25 10:51:01 | 7508785 | 14.221 | 1 | Native | No | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XC5FK/BlueTopo_BH4XC5FK_20260624.tiff | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XC5FK/BlueTopo_BH4XC5FK_20260624.tiff.aux.xml |
-| BH4XD5FK | 4 | 18 | 2026-06-25 10:50:52 | 11263177 | 21.331 | 2 | Native | No | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XD5FK/BlueTopo_BH4XD5FK_20260624.tiff | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XD5FK/BlueTopo_BH4XD5FK_20260624.tiff.aux.xml |
+| BH4XD5FK | 4 | 18 | 2026-12-02 16:36:11 | 11263177 | 21.331 | 1 | Native | No | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XD5FK/BlueTopo_BH4XD5FK_20261130.tiff | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XD5FK/BlueTopo_BH4XD5FK_20261130.tiff.aux.xml |
+| BH4XC5FK | 4 | 18 | 2026-11-27 16:48:38 | 7508785 | 14.221 | 2 | Native | No | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XC5FK/BlueTopo_BH4XC5FK_20261116.tiff | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XC5FK/BlueTopo_BH4XC5FK_20261116.tiff.aux.xml |
 
 ## Coverage diagnostics
 
