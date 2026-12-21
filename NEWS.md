@@ -1,4 +1,4 @@
-# bluertopo (development version)
+# bluertopo 0.0.3
 
 * Declared `curl (>= 6.0.0)` in `Imports`. URL validation uses
   `curl::curl_parse_url()`, which first appeared in curl 6.0.0; with older curl
@@ -23,6 +23,7 @@
   `options(bluertopo.lock_timeout_seconds = ...)`, so a session waiting for
   another session's tile download no longer times out early.
 * `citation("bluertopo")` now reports the installed package version.
+* Rewrote the README and website, and gave the worked examples clearer titles.
 
 # bluertopo 0.0.2
 
