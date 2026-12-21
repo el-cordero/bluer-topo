@@ -43,11 +43,19 @@
 #'   `output_crs` units. It must be supplied together with `output_crs`.
 #' @param resampling `NULL`, a named character vector, or a named list keyed by
 #'   layer. Allowed methods are `"near"`, `"bilinear"`, `"cubic"`,
-#'   `"cubicspline"`, `"lanczos"`, `"average"`, and `"mode"`. Defaults are
-#'   bilinear for elevation/uncertainty and nearest-neighbor for contributor;
-#'   contributor cannot use a non-nearest method.
+#'   `"cubicspline"`, `"lanczos"`, `"average"`, `"mode"`, `"min"`, and
+#'   `"max"`. Defaults are
+#'   bilinear for elevation, maximum for uncertainty, and nearest-neighbor for
+#'   contributor. The maximum keeps resampled uncertainty conservative: each
+#'   output cell reports the largest source uncertainty it covers, rather than
+#'   an average that would understate it. Contributor cannot use a
+#'   non-nearest method.
 #' @param verify A character scalar download-verification mode: `"sha256"`
-#'   (default), `"size"`, or `"none"`. `"none"` is explicitly unverified.
+#'   (default), `"size"`, or `"none"`. `"sha256"` compares each file with the
+#'   checksum published in the BlueTopo tile scheme. `"size"` compares each
+#'   file's byte count with the size the BlueTopo bucket reports for the same
+#'   object, which catches truncated transfers but not corrupted content.
+#'   `"none"` is explicitly unverified.
 #' @param workers `NULL` or the number `1`. Higher worker counts are rejected in
 #'   this release.
 #' @param progress A length-one logical controlling routine download progress.

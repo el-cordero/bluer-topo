@@ -79,12 +79,20 @@ grids or an explicit output grid.}
 
 \item{resampling}{\code{NULL}, a named character vector, or a named list keyed by
 layer. Allowed methods are \code{"near"}, \code{"bilinear"}, \code{"cubic"},
-\code{"cubicspline"}, \code{"lanczos"}, \code{"average"}, and \code{"mode"}. Defaults are
-bilinear for elevation/uncertainty and nearest-neighbor for contributor;
-contributor cannot use a non-nearest method.}
+\code{"cubicspline"}, \code{"lanczos"}, \code{"average"}, \code{"mode"}, \code{"min"}, and
+\code{"max"}. Defaults are
+bilinear for elevation, maximum for uncertainty, and nearest-neighbor for
+contributor. The maximum keeps resampled uncertainty conservative: each
+output cell reports the largest source uncertainty it covers, rather than
+an average that would understate it. Contributor cannot use a
+non-nearest method.}
 
 \item{verify}{A character scalar download-verification mode: \code{"sha256"}
-(default), \code{"size"}, or \code{"none"}. \code{"none"} is explicitly unverified.}
+(default), \code{"size"}, or \code{"none"}. \code{"sha256"} compares each file with the
+checksum published in the BlueTopo tile scheme. \code{"size"} compares each
+file's byte count with the size the BlueTopo bucket reports for the same
+object, which catches truncated transfers but not corrupted content.
+\code{"none"} is explicitly unverified.}
 
 \item{workers}{\code{NULL} or the number \code{1}. Higher worker counts are rejected in
 this release.}

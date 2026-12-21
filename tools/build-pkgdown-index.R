@@ -19,6 +19,6 @@ rmarkdown::render(
   envir = new.env(parent = globalenv())
 )
 
-if (file.exists(file.path("pkgdown", "pkgdown.yml"))) {
-  file.copy("index.md", file.path("pkgdown", "index.md"), overwrite = TRUE)
+if (file.exists(file.path("docs", "pkgdown.yml"))) {
+  file.copy("index.md", file.path("docs", "index.md"), overwrite = TRUE)
 }

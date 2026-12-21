@@ -1,8 +1,8 @@
 ---
-title: "Layers, contributor values, and RAT metadata"
+title: "Elevation, uncertainty, and contributor layers"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Layers, contributor values, and RAT metadata}
+  %\VignetteIndexEntry{Elevation, uncertainty, and contributor layers}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

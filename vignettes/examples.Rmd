@@ -1,8 +1,8 @@
 ---
-title: "Example gallery"
+title: "Worked examples"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Example gallery}
+  %\VignetteIndexEntry{Worked examples}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -20,22 +20,21 @@ real_mode <- bt_real_examples_enabled()
 
 `r if (real_mode) bt_real_example_label else bt_offline_note`
 
-This example uses BlueTopo tiles covering New York Harbor. The workflow
-demonstrates tile discovery, checksum-verified asset retrieval, and file-backed
-raster access with `terra`. Raster Attribute Table (RAT) sidecars are retained
-with the source GeoTIFF assets.
+These pages run bluertopo on real BlueTopo tiles for Upper New York Bay, and
+for Key West where tiles on different grids are needed. Each page focuses on
+one task.
 
 ## What the examples show
 
 ```{r gallery-table, echo=FALSE}
 gallery <- data.frame(
   Example = c(
-    "Discover tiles and coverage",
-    "Download original assets",
-    "Extract elevation with terra",
+    "Find tiles for an area",
+    "Download and verify source files",
+    "Open elevation with terra",
     "Compare resolution policies",
-    "Mixed grids and output grid",
-    "Layers and RAT metadata"
+    "Combine tiles on different grids",
+    "Read contributor metadata"
   ),
   `Main function` = c(
     "bluertopo_tiles()",

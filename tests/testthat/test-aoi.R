@@ -57,3 +57,13 @@ test_that("AOI normalization rejects non-polygon geometry and missing CRS", {
   expect_error(.bt_normalize_aoi(line), class = "bluertopo_error_aoi")
   expect_error(.bt_normalize_aoi(no_crs), class = "bluertopo_error_aoi")
 })
+
+test_that("SpatExtent AOIs must be valid longitude/latitude bounds", {
+  ok <- .bt_normalize_aoi(terra::ext(-74.1, -74.0, 40.6, 40.7))
+  expect_identical(ok$source_type, "SpatExtent_EPSG4326")
+  expect_error(
+    .bt_normalize_aoi(terra::ext(580000, 590000, 4500000, 4510000)),
+    "SpatExtent AOI is interpreted as EPSG:4326",
+    class = "bluertopo_error_aoi"
+  )
+})

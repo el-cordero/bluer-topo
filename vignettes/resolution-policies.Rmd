@@ -1,8 +1,8 @@
 ---
-title: "Resolution policies"
+title: "Choosing a resolution"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Resolution policies}
+  %\VignetteIndexEntry{Choosing a resolution}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

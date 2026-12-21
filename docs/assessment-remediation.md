@@ -62,8 +62,10 @@ Status: REMEDIATED
 
 Evidence:
 
-- `R/download.R` now rejects `verify = "size"` before transfer when the plan has
-  no trustworthy expected byte counts.
+- `R/download.R` fills expected byte counts for `verify = "size"` from the
+  Content-Length the BlueTopo bucket reports for each object (the tile scheme
+  records no sizes) and rejects the request before transfer when any asset has
+  no reported size.
 - SHA-256 remains the default verification mode.
 - Regression coverage: `tests/testthat/test-tiles-download-terra.R`.
 

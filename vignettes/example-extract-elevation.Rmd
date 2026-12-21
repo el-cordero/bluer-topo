@@ -1,8 +1,8 @@
 ---
-title: "Extract elevation with terra"
+title: "Open elevation with terra"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Extract elevation with terra}
+  %\VignetteIndexEntry{Open elevation with terra}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -20,14 +20,10 @@ real_mode <- bt_real_examples_enabled()
 
 `r if (real_mode) bt_real_example_label else bt_offline_note`
 
-This example uses BlueTopo tiles covering New York Harbor. The workflow
-demonstrates tile discovery, checksum-verified asset retrieval, and file-backed
-raster access with `terra`. Raster Attribute Table (RAT) sidecars are retained
-with the source GeoTIFF assets.
-
-`bluertopo()` returns terra objects and, with `details = TRUE`, exposes selected
-tiles, downloads, query metadata, provenance, and coverage diagnostics. Normal
-native extraction does not intentionally resample.
+`bluertopo()` downloads, verifies, and opens the tiles in one call and returns
+a terra raster at the tiles' native resolution. With `details = TRUE` it also
+returns the selected tiles, download records, query, provenance, and coverage.
+It does not resample unless you ask for an output grid.
 
 ## Example area
 

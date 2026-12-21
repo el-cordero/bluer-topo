@@ -186,7 +186,7 @@
 }
 
 .bt_resampling_methods <- function(layers, resampling) {
-  defaults <- c(elevation = "bilinear", uncertainty = "bilinear", contributor = "near")
+  defaults <- c(elevation = "bilinear", uncertainty = "max", contributor = "near")
   if (is.null(resampling)) {
     return(defaults[layers])
   }
@@ -205,7 +205,7 @@
       class = "bluertopo_error_argument"
     )
   }
-  allowed <- c("near", "bilinear", "cubic", "cubicspline", "lanczos", "average", "mode")
+  allowed <- c("near", "bilinear", "cubic", "cubicspline", "lanczos", "average", "mode", "min", "max")
   bad <- setdiff(resampling, allowed)
   if (length(bad)) {
     .bt_abort(sprintf("Unsupported resampling method(s): %s.", paste(bad, collapse = ", ")),

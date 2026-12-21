@@ -104,17 +104,65 @@ test_that("downloader supports dry run, SHA-256 validation, RAT sidecars, and re
       ),
       class = "bluertopo_error_argument"
     )
+    sized <- bluertopo_download(
+      fixture$aoi,
+      path = file.path(fixture$root, "size-verify"),
+      coverage = "fill",
+      verify = "size",
+      progress = FALSE
+    )
+    expect_true(all(sized$status == "downloaded"))
+    expect_true(all(sized$verified))
+    expect_false(anyNA(sized$expected_bytes))
+    expect_equal(sized$downloaded_bytes, sized$expected_bytes)
+  })
+})
+
+test_that("size verification fails when a file does not match the reported size", {
+  with_bt_fixture({
+    row <- data.frame(
+      tile_id = "TILE_X",
+      asset_type = "geotiff",
+      expected_bytes = 10,
+      expected_sha256 = NA_character_,
+      stringsAsFactors = FALSE
+    )
+    staged <- tempfile(fileext = ".tiff")
+    writeBin(as.raw(seq_len(4)), staged)
+    expect_false(.bt_verify_file(staged, row, "size"))
     expect_error(
-      bluertopo_download(
-        fixture$aoi,
-        path = file.path(fixture$root, "size-verify"),
-        coverage = "fill",
-        verify = "size",
-        progress = FALSE
-      ),
-      class = "bluertopo_error_download"
+      .bt_validate_downloaded_asset(staged, row, "size"),
+      "Size verification failed",
+      class = "bluertopo_error_checksum"
     )
   })
+})
+
+test_that("size lookup reads local test URLs and refuses missing files", {
+  withr::local_options(bluertopo.allow_test_hosts = TRUE)
+  path <- tempfile(fileext = ".tiff")
+  writeBin(as.raw(seq_len(7)), path)
+  expect_equal(.bt_remote_content_length(.bt_file_url(path)), 7)
+  unlink(path)
+  expect_true(is.na(.bt_remote_content_length(paste0("file://", path))))
+})
+
+test_that("uncertainty resampling defaults to the conservative maximum", {
+  expect_identical(
+    unname(.bt_resampling_methods(c("elevation", "uncertainty", "contributor"), NULL)),
+    c("bilinear", "max", "near")
+  )
+  expect_identical(
+    unname(.bt_resampling_methods("uncertainty", c(uncertainty = "bilinear"))),
+    "bilinear"
+  )
+  r <- terra::rast(nrows = 4, ncols = 4, xmin = 0, xmax = 40, ymin = 0, ymax = 40, crs = "EPSG:32619")
+  terra::values(r) <- seq_len(16)
+  names(r) <- "uncertainty"
+  template <- terra::rast(nrows = 2, ncols = 2, xmin = 0, xmax = 40, ymin = 0, ymax = 40, crs = "EPSG:32619")
+  out <- .bt_project_raster_layers(r, template, .bt_resampling_methods("uncertainty", NULL))
+  # Each output cell is the largest of the four source cells it covers.
+  expect_equal(as.vector(terra::values(out)), c(6, 8, 14, 16))
 })
 
 test_that("bluertopo returns lazy terra outputs and detailed provenance", {

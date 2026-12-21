@@ -1,8 +1,8 @@
 ---
-title: "Get BlueTopo"
+title: "Get started with bluertopo"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Get BlueTopo}
+  %\VignetteIndexEntry{Get started with bluertopo}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

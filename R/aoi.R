@@ -10,6 +10,12 @@
     }
     v <- terra::as.polygons(terra::ext(aoi), crs = crs)
   } else if (inherits(aoi, "SpatExtent")) {
+    e <- as.vector(aoi)
+    .bt_validate_bbox(
+      c(e[["xmin"]], e[["ymin"]], e[["xmax"]], e[["ymax"]]),
+      label = "SpatExtent AOI",
+      hint = "A SpatExtent carries no CRS; for projected coordinates, pass a SpatVector or SpatRaster with its CRS."
+    )
     v <- terra::as.polygons(aoi, crs = "EPSG:4326")
     source_type <- "SpatExtent_EPSG4326"
   } else if (is.numeric(aoi) && length(aoi) == 4L) {
@@ -65,19 +71,20 @@
   )
 }
 
-.bt_validate_bbox <- function(x) {
+.bt_validate_bbox <- function(x, label = "Numeric AOI bbox", hint = NULL) {
   if (any(!is.finite(x))) {
-    .bt_abort("Numeric AOI bbox values must be finite.", class = "bluertopo_error_aoi")
+    .bt_abort(sprintf("%s values must be finite.", label), class = "bluertopo_error_aoi")
   }
   if (x[1L] >= x[3L] || x[2L] >= x[4L]) {
-    .bt_abort("Numeric AOI bbox must be ordered as xmin, ymin, xmax, ymax.",
+    .bt_abort(sprintf("%s must be ordered as xmin, ymin, xmax, ymax.", label),
       class = "bluertopo_error_aoi"
     )
   }
   if (x[1L] < -180 || x[3L] > 180 || x[2L] < -90 || x[4L] > 90) {
-    .bt_abort("Numeric AOI bbox is interpreted as EPSG:4326 and must be within valid lon/lat bounds.",
-      class = "bluertopo_error_aoi"
-    )
+    .bt_abort(c(
+      sprintf("%s is interpreted as EPSG:4326 and must be within valid lon/lat bounds.", label),
+      "i" = hint
+    ), class = "bluertopo_error_aoi")
   }
   invisible(TRUE)
 }

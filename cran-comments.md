@@ -1,47 +1,35 @@
-## Resubmission
+## Update
 
-This is a resubmission following CRAN checks for version 0.0.1. In version
-0.0.2, I have:
+This updates bluertopo from 0.0.2 to 0.0.3. NEWS.md lists the changes. The
+main ones are:
 
-- changed the default cache selection so that, when R's configured temporary
-  directory is nested inside the user's home directory on a non-Windows
-  system, `bluertopo` instead uses a session-specific directory under `/tmp`.
+- `curl (>= 6.0.0)` is now declared in `Imports`: the package uses
+  `curl::curl_parse_url()`, which first appeared in curl 6.0.0;
+- the session-specific cache under `/tmp`, used when R's temporary directory
+  is inside the home directory, is now removed when the package is unloaded
+  or the R session ends; and
+- `verify = "size"` now works, and resampled uncertainty defaults to the
+  maximum of the source cells.
 
-The default cache remains session-temporary and package-owned. Explicit cache
-locations are unchanged.
+Default caching, examples, vignettes, and tests still write only to
+`tempdir()` or `tempfile()` locations. Normal tests are network-free; live
+integration tests are opt-in through environment variables, and examples that
+use the NOAA BlueTopo web service are in `\donttest{}`.
 
-The changes made for the initial submission were:
+The maintainer email address is unchanged.
 
-- expanded NOAA as "National Oceanic and Atmospheric Administration (NOAA)"
-  on first use in the `Description` field;
-- added angle-bracketed links in the `Description` field for the BlueTopo web
-  service and product documentation;
-- removed all `\dontrun{}` directives, left fast local examples unwrapped, and
-  used `\donttest{}` only for examples that access the BlueTopo web service;
-- made the download destination an explicitly required argument with no
-  default; and
-- ensured that default package caching and all writing examples, vignettes, and
-  tests use `tempdir()` or `tempfile()` rather than the user's home directory,
-  package directory, or working directory.
+## Test environments
 
-Normal tests are network-free. Live integration tests are opt-in through
-environment variables.
+GitHub Actions:
+
+- ubuntu-latest: R-devel (4.7.0), R-release (4.6.2), R-oldrel (4.5.3)
+- macos-latest: R 4.6.2
+- windows-latest: R 4.6.2
 
 ## R CMD check results
 
-Validation of the resubmission tarball on 2026-07-21:
+0 errors | 0 warnings | 0 notes on all of the environments above.
 
-- `R CMD check --as-cran bluertopo_0.0.1.tar.gz`: 0 errors, 0 warnings,
-  3 notes.
-- `Rscript -e 'testthat::test_local()'`: 280 passed; the two live-network
-  integration tests were skipped as intended.
-- `Rscript -e 'lintr::lint_package()'`: no lints found.
-- `Rscript -e 'urlchecker::url_check()'`: all 16 URLs passed.
+## Reverse dependencies
 
-The three check notes are environmental or expected for a new submission:
-
-```text
-New submission
-unable to verify current time
-Skipping checking HTML validation: 'tidy' doesn't look like recent enough HTML Tidy.
-```
+There are no reverse dependencies on CRAN.
