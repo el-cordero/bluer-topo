@@ -62,7 +62,7 @@ layer_table <- data.frame(
   ),
   `default resampling rule` = c(
     "bilinear only when an explicit output grid is requested",
-    "bilinear only when an explicit output grid is requested; values are then resampled",
+    "maximum only when an explicit output grid is requested, so resampled uncertainty is not understated",
     "nearest-neighbor only; never average contributor IDs"
   ),
   check.names = FALSE

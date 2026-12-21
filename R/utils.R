@@ -258,7 +258,15 @@
   invisible(dest)
 }
 
-.bt_with_lock <- function(lock_dir, expr, timeout = 30, stale_seconds = 2 * 60 * 60) {
+.bt_lock_timeout <- function() {
+  .bt_validate_number(
+    getOption("bluertopo.lock_timeout_seconds", 600),
+    "bluertopo.lock_timeout_seconds",
+    positive = TRUE
+  )
+}
+
+.bt_with_lock <- function(lock_dir, expr, timeout = .bt_lock_timeout(), stale_seconds = 2 * 60 * 60) {
   lock_dir <- .bt_normalize_path(lock_dir, must_work = FALSE)
   .bt_ensure_dir(dirname(lock_dir))
   start <- Sys.time()
@@ -276,10 +284,13 @@
     }
     waited <- as.numeric(difftime(Sys.time(), start, units = "secs"))
     if (waited > timeout) {
-      .bt_abort(
+      .bt_abort(c(
         sprintf("Timed out waiting for lock `%s`.", lock_dir),
-        class = "bluertopo_error_filesystem"
-      )
+        "i" = paste(
+          "Another R session may be downloading the same file;",
+          "raise `options(bluertopo.lock_timeout_seconds = ...)` to wait longer."
+        )
+      ), class = "bluertopo_error_filesystem")
     }
     Sys.sleep(stats::runif(1L, 0.05, 0.2))
   }

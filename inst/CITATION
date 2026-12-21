@@ -6,7 +6,7 @@ c(
     title = "bluertopo: Download and extract NOAA BlueTopo bathymetry with terra",
     author = c(person("Elvin", "Cordero")),
     year = "2026",
-    note = "R package version 0.0.1",
+    note = sprintf("R package version %s", meta$Version),
     url = "https://el-cordero.github.io/bluer-topo/"
   ),
   bibentry(

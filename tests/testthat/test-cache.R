@@ -76,3 +76,43 @@ test_that("transactional file installs restore the previous destination on failu
   expect_equal(readLines(dest), "old")
   expect_true(file.exists(tmp))
 })
+
+test_that("the session fallback cache root is removed by cleanup", {
+  state <- new.env(parent = emptyenv())
+  root <- tempfile(.bt_session_cache_prefix)
+  dir.create(file.path(root, "bluertopo-cache", "tiles"), recursive = TRUE)
+  writeLines("tile", file.path(root, "bluertopo-cache", "tiles", "a.tiff"))
+  state$fallback_root <- root
+
+  expect_true(.bt_cleanup_session_cache(state))
+  expect_false(dir.exists(root))
+  expect_null(state$fallback_root)
+  expect_false(.bt_cleanup_session_cache(state))
+})
+
+test_that("session cleanup refuses roots it did not create", {
+  state <- new.env(parent = emptyenv())
+  other <- tempfile("not-bluertopo-")
+  dir.create(other)
+  state$fallback_root <- other
+
+  expect_false(.bt_cleanup_session_cache(state))
+  expect_true(dir.exists(other))
+})
+
+test_that("lock timeout is configurable and validated", {
+  withr::local_options(bluertopo.lock_timeout_seconds = NULL)
+  expect_equal(.bt_lock_timeout(), 600)
+  withr::local_options(bluertopo.lock_timeout_seconds = 5)
+  expect_equal(.bt_lock_timeout(), 5)
+  withr::local_options(bluertopo.lock_timeout_seconds = -1)
+  expect_error(.bt_lock_timeout(), class = "bluertopo_error_argument")
+
+  lock <- file.path(tempfile("bluertopo-lock-"), "held.lock")
+  dir.create(lock, recursive = TRUE)
+  expect_error(
+    .bt_with_lock(lock, TRUE, timeout = 0.2),
+    "lock_timeout_seconds",
+    class = "bluertopo_error_filesystem"
+  )
+})

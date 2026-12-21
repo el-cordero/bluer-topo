@@ -3,8 +3,12 @@
 #' Returns the configured package cache directory without creating it.
 #'
 #' The default is a session-temporary directory so routine package calls do not
-#' write to the user's home directory. Set `options(bluertopo.cache_dir = ...)`
-#' when a persistent cache is wanted.
+#' write to the user's home directory. When R's temporary directory is inside
+#' the home directory on a non-Windows system, the default is a
+#' session-specific directory under `/tmp`, which is removed when the package
+#' is unloaded or the R session ends. Because the default cache lasts only one
+#' session, source files are downloaded again in each new session; set
+#' `options(bluertopo.cache_dir = ...)` when a persistent cache is wanted.
 #'
 #' @return A length-one character vector containing the normalized cache path.
 #' @export
@@ -18,28 +22,47 @@ bluertopo_cache_dir <- function() {
   .bt_normalize_path(path, must_work = FALSE)
 }
 
-.bt_default_cache_dir <- local({
-  fallback_cache <- NULL
+# Session state for the `/tmp` fallback cache. R removes only its own
+# `tempdir()` at exit, so a fallback root created outside it is removed by
+# `.bt_cleanup_session_cache()`, registered as an exit finalizer and called
+# from `.onUnload()`.
+.bt_session_cache_env <- new.env(parent = emptyenv())
 
-  function() {
-    temp_root <- .bt_normalize_path(tempdir(), must_work = TRUE)
-    home <- .bt_normalize_path("~", must_work = TRUE)
-    temp_is_in_home <- identical(temp_root, home) || startsWith(temp_root, paste0(home, "/"))
+.bt_session_cache_prefix <- "bluertopo-session-"
 
-    if (temp_is_in_home && .Platform$OS.type != "windows" &&
-          dir.exists("/tmp") && isTRUE(file.access("/tmp", 2L) == 0L)) {
-      if (is.null(fallback_cache)) {
-        fallback_cache <<- file.path(
-          tempfile("bluertopo-session-", tmpdir = "/tmp"),
-          "bluertopo-cache"
-        )
-      }
-      return(fallback_cache)
+.bt_default_cache_dir <- function() {
+  temp_root <- .bt_normalize_path(tempdir(), must_work = TRUE)
+  home <- .bt_normalize_path("~", must_work = TRUE)
+  temp_is_in_home <- identical(temp_root, home) || startsWith(temp_root, paste0(home, "/"))
+
+  if (temp_is_in_home && .Platform$OS.type != "windows" &&
+        dir.exists("/tmp") && isTRUE(file.access("/tmp", 2L) == 0L)) {
+    if (is.null(.bt_session_cache_env$fallback_root)) {
+      .bt_session_cache_env$fallback_root <- tempfile(.bt_session_cache_prefix, tmpdir = "/tmp")
+      reg.finalizer(.bt_session_cache_env, .bt_cleanup_session_cache, onexit = TRUE)
     }
-
-    file.path(temp_root, "bluertopo-cache")
+    return(file.path(.bt_session_cache_env$fallback_root, "bluertopo-cache"))
   }
-})
+
+  file.path(temp_root, "bluertopo-cache")
+}
+
+.bt_cleanup_session_cache <- function(env = .bt_session_cache_env) {
+  root <- env$fallback_root
+  if (!.bt_is_scalar_character(root) || !nzchar(root) ||
+        !startsWith(basename(root), .bt_session_cache_prefix)) {
+    return(invisible(FALSE))
+  }
+  if (dir.exists(root) && !.bt_is_symlink_path(root)) {
+    unlink(root, recursive = TRUE, force = TRUE)
+  }
+  env$fallback_root <- NULL
+  invisible(TRUE)
+}
+
+.onUnload <- function(libpath) {
+  .bt_cleanup_session_cache()
+}
 
 #' Clear package-owned cache content
 #'

@@ -14,8 +14,12 @@ Returns the configured package cache directory without creating it.
 }
 \details{
 The default is a session-temporary directory so routine package calls do not
-write to the user's home directory. Set \code{options(bluertopo.cache_dir = ...)}
-when a persistent cache is wanted.
+write to the user's home directory. When R's temporary directory is inside
+the home directory on a non-Windows system, the default is a
+session-specific directory under \verb{/tmp}, which is removed when the package
+is unloaded or the R session ends. Because the default cache lasts only one
+session, source files are downloaded again in each new session; set
+\code{options(bluertopo.cache_dir = ...)} when a persistent cache is wanted.
 }
 \examples{
 bluertopo_cache_dir()

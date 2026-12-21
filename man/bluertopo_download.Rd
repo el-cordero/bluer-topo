@@ -53,7 +53,11 @@ a data-quality measure.}
 cached catalog and performs no catalog request.}
 
 \item{verify}{A character scalar download-verification mode: \code{"sha256"}
-(default), \code{"size"}, or \code{"none"}. \code{"none"} is explicitly unverified.}
+(default), \code{"size"}, or \code{"none"}. \code{"sha256"} compares each file with the
+checksum published in the BlueTopo tile scheme. \code{"size"} compares each
+file's byte count with the size the BlueTopo bucket reports for the same
+object, which catches truncated transfers but not corrupted content.
+\code{"none"} is explicitly unverified.}
 
 \item{workers}{\code{NULL} or the number \code{1}. Higher worker counts are rejected in
 this release.}
@@ -93,6 +97,15 @@ written below \code{path} unless \code{dry_run = TRUE}.
 Discovers selected BlueTopo tiles, downloads original GeoTIFF files and
 optional RAT sidecars, verifies them, and writes download manifests.
 }
+\section{Concurrent sessions}{
+
+Downloads and catalog refreshes take a lock in the cache so that two R
+sessions do not write the same file. A session waits up to
+\code{getOption("bluertopo.lock_timeout_seconds", 600)} seconds for another
+session's lock before giving up; raise the option when large tiles are
+downloaded over slow connections.
+}
+
 \section{AOI inputs}{
 
 \code{aoi} must resolve to polygon or multipolygon geometry with a known

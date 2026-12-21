@@ -63,7 +63,7 @@ single <- bluertopo(
   combine = "single",
   resampling = c(
     elevation = "bilinear",
-    uncertainty = "bilinear",
+    uncertainty = "max",
     contributor = "near"
   )
 )

@@ -22,6 +22,13 @@
 #' @param dry_run A length-one logical. If `TRUE`, return the planned assets
 #'   without downloading source files.
 #'
+#' @section Concurrent sessions:
+#' Downloads and catalog refreshes take a lock in the cache so that two R
+#' sessions do not write the same file. A session waits up to
+#' `getOption("bluertopo.lock_timeout_seconds", 600)` seconds for another
+#' session's lock before giving up; raise the option when large tiles are
+#' downloaded over slow connections.
+#'
 #' @return A `bluertopo_downloads` data frame with one row per planned asset.
 #'   Important columns include `tile_id`, `asset_type`, `source_url`,
 #'   `local_path`, `status`, `verification_mode`, `verified`, byte counts,
@@ -137,14 +144,28 @@ bluertopo_download <- function(
   tiles <- tiles_result$tiles
   .bt_inform(sprintf("BlueTopo tiles selected: %d.", nrow(tiles)), quiet = quiet || !progress)
   plan <- .bt_download_plan(tiles, path = path, rat = rat, verify = verify)
-  if (identical(verify, "size") && any(is.na(plan$expected_bytes))) {
-    .bt_abort(
-      c(
-        "`verify = \"size\"` requires expected byte counts in the catalog.",
-        "i" = "Use `verify = \"sha256\"` or `verify = \"none\"`."
-      ),
-      class = "bluertopo_error_download"
+  if (identical(verify, "size")) {
+    plan$expected_bytes <- vapply(
+      plan$source_url,
+      .bt_remote_content_length,
+      numeric(1L),
+      timeout = timeout,
+      USE.NAMES = FALSE
     )
+    missing_size <- is.na(plan$expected_bytes)
+    if (any(missing_size)) {
+      .bt_abort(
+        c(
+          "`verify = \"size\"` requires a reported size for every planned asset.",
+          "x" = sprintf(
+            "No size was reported for: %s.",
+            paste(unique(plan$tile_id[missing_size]), collapse = ", ")
+          ),
+          "i" = "Use `verify = \"sha256\"` or `verify = \"none\"`."
+        ),
+        class = "bluertopo_error_download"
+      )
+    }
   }
   .bt_inform(sprintf("BlueTopo assets planned: %d.", nrow(plan)), quiet = quiet || !progress)
   if (dry_run) {
@@ -354,7 +375,8 @@ bluertopo_download <- function(
   }
   if (!.bt_verify_file(path, row, verify)) {
     unlink(path, force = TRUE)
-    .bt_abort(sprintf("Checksum verification failed for tile `%s` (%s).", row$tile_id, row$asset_type),
+    check <- if (identical(verify, "size")) "Size" else "Checksum"
+    .bt_abort(sprintf("%s verification failed for tile `%s` (%s).", check, row$tile_id, row$asset_type),
       class = "bluertopo_error_checksum"
     )
   }
@@ -393,6 +415,55 @@ bluertopo_download <- function(
     )
   }
   identical(tolower(.bt_sha256_file(path)), tolower(expected))
+}
+
+# Expected byte count for `verify = "size"`. The BlueTopo tile scheme does not
+# record file sizes, so the size is the Content-Length the bucket reports for
+# the same object (or the file size for local test URLs). Returns NA when no
+# size is available.
+.bt_remote_content_length <- function(url, timeout = NULL) {
+  .bt_validate_source_url(url, role = "size lookup")
+  parsed <- .bt_parse_url(url)
+  if (identical(tolower(parsed$scheme %||% ""), "file")) {
+    return(.bt_local_file_size(parsed$path %||% ""))
+  }
+  .bt_http_content_length(url, timeout = timeout)
+}
+
+.bt_local_file_size <- function(url_path) {
+  path <- utils::URLdecode(url_path)
+  if (grepl("^/[A-Za-z]:", path)) {
+    path <- substring(path, 2L)
+  }
+  .bt_positive_size_or_na(file.info(path)$size)
+}
+
+.bt_http_content_length <- function(url, timeout = NULL) {
+  handle <- curl::new_handle(
+    useragent = .bt_user_agent(),
+    followlocation = TRUE,
+    nobody = TRUE,
+    failonerror = FALSE
+  )
+  if (!is.null(timeout)) {
+    curl::handle_setopt(handle, timeout = timeout)
+  }
+  response <- tryCatch(curl::curl_fetch_memory(url, handle = handle), error = function(e) NULL)
+  status <- if (is.null(response)) 0L else response$status_code %||% 0L
+  if (status < 200L || status >= 300L) {
+    return(NA_real_)
+  }
+  headers <- curl::parse_headers_list(response$headers)
+  # With redirects, keep the Content-Length of the final response.
+  reported <- unlist(headers[names(headers) == "content-length"], use.names = FALSE)
+  .bt_positive_size_or_na(suppressWarnings(as.numeric(utils::tail(reported, 1L))))
+}
+
+.bt_positive_size_or_na <- function(size) {
+  if (length(size) != 1L || !is.finite(size) || size <= 0) {
+    return(NA_real_)
+  }
+  as.numeric(size)
 }
 
 .bt_as_downloads <- function(x) {
