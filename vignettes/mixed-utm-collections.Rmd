@@ -1,8 +1,8 @@
 ---
-title: "Mixed UTM zones and terra collections"
+title: "Tiles in more than one UTM zone"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Mixed UTM zones and terra collections}
+  %\VignetteIndexEntry{Tiles in more than one UTM zone}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

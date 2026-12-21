@@ -1,8 +1,8 @@
 ---
-title: "Download original assets"
+title: "Download and verify source files"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Download original assets}
+  %\VignetteIndexEntry{Download and verify source files}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -20,10 +20,9 @@ real_mode <- bt_real_examples_enabled()
 
 `r if (real_mode) bt_real_example_label else bt_offline_note`
 
-This example uses BlueTopo tiles covering New York Harbor. The workflow
-demonstrates tile discovery, checksum-verified asset retrieval, and file-backed
-raster access with `terra`. Raster Attribute Table (RAT) sidecars are retained
-with the source GeoTIFF assets.
+`bluertopo_download()` saves the original GeoTIFFs and their raster attribute
+table (RAT) files, checks each against NOAA's SHA-256 checksum, and writes a
+record of every file.
 
 ## Example area
 

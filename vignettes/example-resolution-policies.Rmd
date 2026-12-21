@@ -20,17 +20,13 @@ real_mode <- bt_real_examples_enabled()
 
 `r if (real_mode) bt_real_example_label else bt_offline_note`
 
-This example uses BlueTopo tiles covering New York Harbor. The workflow
-demonstrates tile discovery, checksum-verified asset retrieval, and file-backed
-raster access with `terra`. It applies native source-resolution policies to the
-AOI, reports selected tile coverage, and renders policy footprints. The current
-New York Harbor example is a compact 4 m native-resolution plan, so policy
-differences mainly demonstrate selection rules rather than a dramatic visual
-change.
+Resolution policies decide which source tiles to use where an area has more
+than one native resolution. New York Harbor currently has only 4 m tiles, so the
+policies below select the same tiles; the tables show how each rule is applied.
 
-Smaller meter values mean finer native source resolution. `resolution` selects
-source tiles; it does not resample. `coverage = "fill"` can add fallback source
-tiles. `output_resolution` is the argument that changes the output grid.
+Smaller values are finer resolution. `resolution` picks source tiles and never
+resamples, `coverage = "fill"` can add coarser tiles to fill gaps, and
+`output_resolution` is what changes the output grid.
 
 ## Example area
 

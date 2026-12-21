@@ -1,8 +1,8 @@
 ---
-title: "Discover tiles and coverage"
+title: "Find tiles for an area"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Discover tiles and coverage}
+  %\VignetteIndexEntry{Find tiles for an area}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -20,11 +20,9 @@ real_mode <- bt_real_examples_enabled()
 
 `r if (real_mode) bt_real_example_label else bt_offline_note`
 
-This example uses BlueTopo tiles covering New York Harbor. The workflow
-demonstrates tile discovery, checksum-verified asset retrieval, and file-backed
-raster access with `terra`.
-
-Coverage is geometric tile-index coverage rather than a data-quality measure.
+`bluertopo_tiles()` finds the BlueTopo tiles that intersect an area without
+downloading any rasters. Coverage here is the share of the area that falls
+inside tile footprints; it says nothing about data quality.
 
 ## Example area
 

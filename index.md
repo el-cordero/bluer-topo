@@ -1,102 +1,78 @@
 # bluertopo
 
+<!-- badges: start -->
 [![R-CMD-check](https://github.com/el-cordero/bluer-topo/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/el-cordero/bluer-topo/actions/workflows/R-CMD-check.yaml)
-[![pkgdown](https://github.com/el-cordero/bluer-topo/actions/workflows/pkgdown.yaml/badge.svg)](https://github.com/el-cordero/bluer-topo/actions/workflows/pkgdown.yaml)
 [![CRAN status](https://www.r-pkg.org/badges/version/bluertopo)](https://CRAN.R-project.org/package=bluertopo)
-[![License:
-MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/el-cordero/bluer-topo/blob/main/LICENSE.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/el-cordero/bluer-topo/blob/main/LICENSE.md)
+<!-- badges: end -->
 
-`bluertopo` discovers, downloads, verifies, and opens National Oceanic
-and Atmospheric Administration (NOAA) BlueTopo bathymetry for an area of
-interest using `terra`. The package keeps source GeoTIFF and RAT sidecar
-files intact by default, records query and catalog provenance, and makes
-native source-resolution choices explicit.
+<p class="bt-lead">bluertopo downloads NOAA BlueTopo bathymetry for an area
+of interest, checks every file against NOAA's published checksum, and opens
+the result as a terra raster.</p>
 
-BlueTopo is not for navigation. This package performs no vertical-datum
-conversion and is not affiliated with, endorsed by, or supported by
-NOAA.
+<div class="bt-hero">
 
-Reference: NOAA,
-[BlueTopo](https://nauticalcharts.noaa.gov/data/bluetopo.html) and
-[BlueTopo
-specifications](https://nauticalcharts.noaa.gov/data/bluetopo_specs.html).
+<div class="figure">
 
-## Installation
+<img src="man/figures/home-bathy-map-1.png" alt="Hillshaded BlueTopo bathymetry of Upper New York Bay with depth contours and the example-area boundary."  />
+<p class="caption">
+
+BlueTopo elevation for Upper New York Bay around Governors Island: 2
+tiles at 4 m native resolution, downloaded and checked against NOAA’s
+checksums with bluertopo().
+</p>
+
+</div>
+
+</div>
 
 ``` r
 install.packages("bluertopo")
 ```
 
-For the development version, use `pak::pak("el-cordero/bluer-topo")`.
-
-## New York Harbor example
-
-This example demonstrates tile discovery, verified asset retrieval, and
-bathymetry extraction for New York Harbor. The area includes portions of
-Lower Manhattan, Governors Island, Upper New York Bay, and the East
-River entrance.
-
-<div class="figure">
-
-<img src="man/figures/home-bathy-map-1.png" alt="BlueTopo bathymetry for New York Harbor with hillshade, contours, and the example-area boundary."  />
-<p class="caption">
-
-BlueTopo bathymetry for New York Harbor, displayed with hillshade,
-contours, and the example-area boundary.
-</p>
-
-</div>
-
-| Example area | Selected tiles | Native resolution | Retrieved assets | Verification |
-|:---|---:|:---|:---|:---|
-| New York Harbor | 2 | 4 m | 2 GeoTIFFs and 2 RAT files | SHA-256 verified |
-
-## Basic workflow
+## Example
 
 ``` r
 library(bluertopo)
 
-aoi <- vect("my_area.gpkg")
+aoi <- terra::vect("my_area.gpkg")  # any polygon with a CRS
 bathy <- bluertopo(aoi)
-plot(bathy)
+terra::plot(bathy)
 ```
 
-`sf::sf` and `sf::sfc` polygon objects with a known CRS can also be
-passed directly to `bluertopo()`, `bluertopo_tiles()`, and
-`bluertopo_download()`.
+`bluertopo()` finds the tiles that cover the area, downloads the source
+GeoTIFFs to a cache, verifies them, and returns elevation cropped to the
+area. Ask for `layers = "all"` to add vertical uncertainty and the
+contributing survey for each cell, or `details = TRUE` to also get the tile
+list, download records, and catalog provenance.
 
 | Function | Returns |
 |:---|:---|
-| `bluertopo_tile_polygons()` | Every current BlueTopo tile polygon; no AOI required |
-| `bluertopo_tiles(aoi)` | Selected tile footprints and metadata as a `terra::SpatVector` |
-| `bluertopo_download(aoi, path)` | Verified source-asset records as a data frame |
-| `bluertopo(aoi)` | A `terra::SpatRaster` or `terra::SpatRasterCollection` |
+| `bluertopo(aoi)` | Elevation as a `terra::SpatRaster`, or a `SpatRasterCollection` when tiles sit on different grids |
+| `bluertopo_tiles(aoi)` | The tiles that cover the area, with their resolution, date, and source links |
+| `bluertopo_download(aoi, path)` | The original files saved to `path`, with a record of each download |
+| `bluertopo_tile_polygons()` | Every current BlueTopo tile footprint |
 
-## Provenance workflow
+<div class="bt-caution">
 
-``` r
-result <- bluertopo(aoi, details = TRUE)
+**Not for navigation.** BlueTopo compiles the best available bathymetry from
+hydrographic surveys, lidar, and other sources; it is not a nautical chart. bluertopo does not convert vertical
+datums and is not affiliated with or endorsed by NOAA. See NOAA's
+[BlueTopo page](https://nauticalcharts.noaa.gov/data/bluetopo.html) and
+[specifications](https://nauticalcharts.noaa.gov/data/bluetopo_specs.html).
 
-result$tiles
-result$downloads
-result$coverage
-result$provenance
-```
+</div>
 
-## Examples
+## Learn more
 
-The [Examples tab](articles/examples.html) uses NOAA BlueTopo source
-tiles for New York Harbor. Normal package tests use small synthetic
-fixtures so checks remain network-free. The mixed-grid example uses a
-documented secondary AOI near Key West and Boca Chica Channel because
-the current New York Harbor plan is one compatible 4 m native grid.
+Start with [Get started](articles/get-bluetopo.html). The guides cover
+[choosing a resolution](articles/resolution-policies.html),
+[downloads and the cache](articles/downloads-cache-reproducibility.html),
+[tiles in more than one UTM zone](articles/mixed-utm-collections.html), and
+[the three raster layers](articles/layers-rat-metadata.html). The
+[worked examples](articles/examples.html) run each function on New York
+Harbor and Key West.
 
-- [Example gallery](articles/examples.html)
-- [Discover tiles and coverage](articles/example-discover-tiles.html)
-- [Download original assets](articles/example-download-assets.html)
-- [Extract elevation with
-  terra](articles/example-extract-elevation.html)
-- [Compare resolution
-  policies](articles/example-resolution-policies.html)
-- [Mixed grids and output grid](articles/example-mixed-grids.html)
-- [Layers and RAT metadata](articles/example-layers-rat.html)
+[blueterra](https://el-cordero.github.io/blueterra/) computes terrain metrics
+such as slope, rugosity, and bathymetric position from the rasters bluertopo
+returns.

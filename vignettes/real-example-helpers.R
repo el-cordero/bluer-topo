@@ -39,13 +39,13 @@ bt_real_example_description <- function() {
 }
 
 bt_real_example_label <- paste(
-  "This example uses BlueTopo source tiles from the National Bathymetric",
-  "Source catalog. The build verifies the downloaded assets and records their",
-  "source metadata."
+  "This page was built from BlueTopo tiles downloaded and verified when the",
+  "site was built."
 )
 
 bt_offline_note <- paste(
-  "In CRAN or offline builds, network-dependent chunks are not evaluated."
+  "This copy was built offline, so the code that needs the network is shown",
+  "but not run."
 )
 
 bt_real_example_aoi <- function() {

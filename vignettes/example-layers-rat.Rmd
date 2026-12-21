@@ -1,8 +1,8 @@
 ---
-title: "Layers and RAT metadata"
+title: "Read contributor metadata"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Layers and RAT metadata}
+  %\VignetteIndexEntry{Read contributor metadata}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -20,16 +20,12 @@ real_mode <- bt_real_examples_enabled()
 
 `r if (real_mode) bt_real_example_label else bt_offline_note`
 
-This example uses BlueTopo tiles covering New York Harbor. The workflow
-demonstrates tile discovery, checksum-verified asset retrieval, and file-backed
-raster access with `terra`. It opens elevation, uncertainty, and contributor
-layers, then reads Raster Attribute Table (RAT) sidecars for contributor
-metadata. Elevation is shown with hillshade and contours; uncertainty and
-contributor IDs are plotted as their own source layers.
+BlueTopo GeoTIFFs have three bands: elevation, vertical uncertainty, and a
+contributor ID that names the source survey for each cell. This page opens all
+three and reads the survey details from the raster attribute table (RAT) files.
 
-The contributor band contains IDs, not continuous values. Contributor IDs must
-not be averaged. RAT sidecars carry contributor metadata, and `bluertopo`
-preserves original RAT files.
+Contributor IDs are categories, not measurements, so they are never averaged
+or interpolated. The RAT files are kept exactly as NOAA publishes them.
 
 ## Example area
 
