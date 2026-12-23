@@ -20,7 +20,7 @@ real_mode <- bt_real_examples_enabled()
 
 `r if (real_mode) bt_real_example_label else bt_offline_note`
 
-These pages run bluertopo on real BlueTopo tiles for Upper New York Bay, and
+These pages run bluertopo on BlueTopo tiles for Upper New York Bay, and
 for Key West where tiles on different grids are needed. Each page focuses on
 one task.
 

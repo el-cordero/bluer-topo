@@ -4,18 +4,17 @@ template:
   bootstrap: 5
   light-switch: true
   bslib:
-    primary: "#134f8c"
-    body-color: "#22303a"
-    link-color: "#134f8c"
-    navbar-bg: "#ffffff"
+    primary: "#14608a"
+    link-color: "#14608a"
     border-radius: "3px"
     font-size-base: "1.0625rem"
-    base_font:
-      google: "Public Sans"
-    heading_font:
-      google: "Source Serif 4"
-    code_font:
-      google: "IBM Plex Mono"
+  opengraph:
+    image:
+      src: social.jpg
+      alt: "New York Harbor rendered from NOAA BlueTopo tiles, with the water level lowered"
+  includes:
+    in_header: |
+      <meta name="twitter:card" content="summary_large_image">
 
 home:
   title: "bluertopo: NOAA BlueTopo bathymetry in R"
