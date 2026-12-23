@@ -47,7 +47,9 @@ jobs:
       - name: Clean generated site output
         run: Rscript -e 'pkgdown::clean_site(force = TRUE)'
       - name: Refresh the home page tile index from NOAA's current tile scheme
-        run: Rscript data-raw/site-tile-index.R
+        run: |
+          R CMD INSTALL --no-docs .
+          Rscript data-raw/site-tile-index.R
       - name: Build pkgdown site
         run: Rscript -e 'pkgdown::build_site(new_process = FALSE, install = TRUE)'
       - name: Configure deployment git author
