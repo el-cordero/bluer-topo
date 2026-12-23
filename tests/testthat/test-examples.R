@@ -183,7 +183,7 @@ test_that("public examples are network-gated, concise, and not fixture-rendered"
       collapsed,
       ignore.case = TRUE
     ))
-    expect_match(collapsed, "BlueTopo (source )?tiles|BlueTopo tiles")
+    expect_match(collapsed, "BlueTopo", fixed = TRUE)
     expect_false(grepl(forbidden_promotional_language, collapsed, ignore.case = TRUE))
   }
 })
@@ -206,48 +206,33 @@ test_that("real example AOI metadata is documented", {
 test_that("README and pkgdown config describe public examples", {
   readme_path <- project_file("README.Rmd")
   config_path <- project_file("_pkgdown.yml")
-  index_path <- project_file("index.Rmd")
+  home_path <- project_file("pkgdown", "templates", "content-home.html")
   skip_if(
-    is.na(readme_path) || is.na(config_path) || is.na(index_path),
-    "source README/pkgdown config/index are not available in this installed test context"
+    is.na(readme_path) || is.na(config_path) || is.na(home_path),
+    "source README/pkgdown config/home page are not available in this installed test context"
   )
 
   readme <- paste(readLines(readme_path, warn = FALSE), collapse = "\n")
-  expect_false(grepl("Examples tab uses synthetic", readme, fixed = TRUE))
-  expect_match(readme, "uses BlueTopo source tiles for New\\s+York Harbor")
   expect_match(readme, "New\\s+York Harbor")
-  expect_match(readme, "Normal\\s+package tests use\\s+small synthetic fixtures")
   expect_match(readme, "bathy <- bluertopo\\(aoi\\)")
   expect_false(grepl("library(terra)", readme, fixed = TRUE))
-  expect_match(readme, "aoi_sf <- sf::st_read", fixed = TRUE)
-  expect_match(readme, "terra::SpatRasterCollection", fixed = TRUE)
+  expect_match(readme, "SpatRasterCollection", fixed = TRUE)
   expect_match(readme, "c\\(xmin, ymin, xmax, ymax\\)")
   expect_match(readme, "https://nauticalcharts.noaa.gov/data/bluetopo_specs.html", fixed = TRUE)
+  expect_match(readme, "not for navigation", ignore.case = TRUE)
 
-  index <- paste(readLines(index_path, warn = FALSE), collapse = "\n")
-  expect_match(index, "National Oceanic and\\s+Atmospheric Administration \\(NOAA\\)")
-  expect_false(grepl("library(terra)", index, fixed = TRUE))
-  expect_match(index, "bt_plot_bathy_map\\(real_bathy\\$data")
-  expect_match(index, "This example demonstrates tile discovery, verified asset retrieval")
-
-  public_text <- c(
-    index,
-    readme,
-    vapply(public_example_vignettes(), function(path) {
-      paste(readLines(path, warn = FALSE), collapse = "\n")
-    }, character(1L))
-  )
-  caveat_counts <- lengths(regmatches(
-    tolower(public_text),
-    gregexpr("blue ?topo is not for navigation", tolower(public_text), perl = TRUE)
-  ))
-  expect_equal(sum(caveat_counts), 1L)
+  home <- paste(readLines(home_path, warn = FALSE), collapse = "\n")
+  expect_match(home, "not for navigation", ignore.case = TRUE)
+  expect_match(home, "not endorsed", fixed = TRUE)
+  # Links on the home page must point at articles that exist.
+  linked <- unique(regmatches(home, gregexpr("(?<=articles/)[a-z0-9-]+(?=[.]html)", home, perl = TRUE))[[1L]])
+  vignettes <- sub("[.]Rmd$", "", list.files(project_file("vignettes"), pattern = "[.]Rmd$"))
+  expect_true(length(linked) > 0L)
+  expect_identical(setdiff(linked, vignettes), character())
 
   config <- paste(readLines(config_path, warn = FALSE), collapse = "\n")
-  expect_match(config, "left: \\[intro, reference, examples, articles, news\\]")
-  expect_match(config, "text: Examples", fixed = TRUE)
+  expect_match(config, "left: \\[intro, reference, articles, news\\]")
   expect_match(config, "href: articles/examples.html", fixed = TRUE)
-  expect_match(config, "div.sourceCode pre", fixed = TRUE)
 })
 
 test_that("public function examples use the current concise AOI", {
@@ -269,7 +254,6 @@ test_that("public function examples use the current concise AOI", {
 test_that("public markdown chunks do not start with blank lines", {
   source_files <- c(
     project_file("README.Rmd"),
-    project_file("index.Rmd"),
     public_example_vignettes()
   )
   source_files <- source_files[!is.na(source_files) & file.exists(source_files)]

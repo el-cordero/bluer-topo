@@ -1,0 +1,99 @@
+<main id="main" class="chart">
+  <section class="harbor" id="harbor">
+    <div class="harbor-stage" aria-hidden="true">
+      <canvas id="model"></canvas>
+      <img class="harbor-poster" src="chart/poster.jpg" alt="">
+      <div id="places"></div>
+      <p class="probe" id="probe" hidden></p>
+    </div>
+
+    <div class="title-block">
+      <h1>NOAA’s best bathymetry, straight into R</h1>
+      <p class="lead">Give bluertopo an area of US water. It finds the BlueTopo tiles, downloads them, checks every file against NOAA’s checksum and hands you a terra raster.</p>
+      <p class="install"><code id="install">install.packages("bluertopo")</code><button type="button" data-copy="#install">Copy</button></p>
+      <p class="links"><a class="button" href="articles/get-bluetopo.html">Get started</a> <a href="reference/index.html">All functions</a></p>
+    </div>
+
+    <div class="controls">
+      <div class="tide">
+        <label for="level">Drain the harbor</label>
+        <p id="level-note"><strong id="level-now">0.0 m</strong> <span id="level-wet">All under water</span></p>
+        <div class="staff"><input type="range" id="level" min="0" max="24" step="0.1" value="0" aria-describedby="level-note"></div>
+      </div>
+      <div class="layers" role="group" aria-label="BlueTopo layer">
+        <button type="button" data-layer="0" aria-pressed="true">Elevation</button>
+        <button type="button" data-layer="1" aria-pressed="false">Uncertainty</button>
+        <button type="button" data-layer="2" aria-pressed="false">Survey year</button>
+      </div>
+      <div class="layer-note" id="layer-note" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="picker" id="picker">
+    <div class="picker-text">
+      <h2>Pick your water</h2>
+      <p>Every rectangle is a BlueTopo tile with data, coloured by resolution. Click the map, and copy the call that downloads that area.</p>
+      <div class="places" role="group" aria-label="Go to a place">
+        <button type="button" data-go="-74.02,40.69,0.10">New York Harbor</button>
+        <button type="button" data-go="-81.82,24.55,0.14">Key West</button>
+        <button type="button" data-go="-67.04,17.93,0.14">La Parguera</button>
+        <button type="button" data-go="-76.33,36.97,0.16">Hampton Roads</button>
+        <button type="button" data-go="-90.05,28.95,0.30">Louisiana shelf</button>
+        <button type="button" data-go="">Whole coast</button>
+      </div>
+      <pre><code id="call"></code></pre>
+      <p class="picker-foot"><button type="button" class="button" data-copy="#call">Copy code</button> <span id="picked" aria-live="polite"></span></p>
+    </div>
+    <div class="map" id="map">
+      <canvas id="index" role="img" aria-label="Map of BlueTopo tile footprints around the United States"></canvas>
+      <div class="map-tools"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button></div>
+      <ul class="key"><li class="r2">2 m</li><li class="r4">4 m</li><li class="r8">8 m</li><li class="r16">16 m</li></ul>
+      <p class="map-note">Tile scheme of <time id="scheme"></time></p>
+    </div>
+  </section>
+
+  <section class="calls">
+    <h2>Four functions do the work</h2>
+    <dl>
+      <div><dt><a href="reference/bluertopo.html"><code>bluertopo(aoi)</code></a></dt><dd>Elevation as a terra raster, cropped to your area. Add <code>layers = "all"</code> for uncertainty and survey source.</dd></div>
+      <div><dt><a href="reference/bluertopo_tiles.html"><code>bluertopo_tiles(aoi)</code></a></dt><dd>The tiles that cover your area, with resolution, date and links, before you download anything.</dd></div>
+      <div><dt><a href="reference/bluertopo_download.html"><code>bluertopo_download(aoi, path)</code></a></dt><dd>NOAA’s original files in a folder you choose, with a checksum record for each one.</dd></div>
+      <div><dt><a href="reference/bluertopo_tile_polygons.html"><code>bluertopo_tile_polygons()</code></a></dt><dd>Every BlueTopo tile footprint in the country. It drew the map above.</dd></div>
+    </dl>
+  </section>
+
+  <section class="reading">
+    <h2>Read further</h2>
+    <div class="reading-cols">
+      <div>
+        <h3>Guides</h3>
+        <ul>
+          <li><a href="articles/get-bluetopo.html">Get started with bluertopo</a></li>
+          <li><a href="articles/resolution-policies.html">Choosing a resolution</a></li>
+          <li><a href="articles/downloads-cache-reproducibility.html">Downloads, cache, and reproducibility</a></li>
+          <li><a href="articles/mixed-utm-collections.html">Tiles in more than one UTM zone</a></li>
+          <li><a href="articles/layers-rat-metadata.html">Elevation, uncertainty, and contributor layers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Worked examples</h3>
+        <ul>
+          <li><a href="articles/example-discover-tiles.html">Find tiles for an area</a></li>
+          <li><a href="articles/example-download-assets.html">Download and verify source files</a></li>
+          <li><a href="articles/example-extract-elevation.html">Open elevation with terra</a></li>
+          <li><a href="articles/example-resolution-policies.html">Compare resolution policies</a></li>
+          <li><a href="articles/example-mixed-grids.html">Combine tiles on different grids</a></li>
+          <li><a href="articles/example-layers-rat.html">Read contributor metadata</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>After the download</h3>
+        <p><a href="https://el-cordero.github.io/blueterra/">blueterra</a> measures slope, rugosity and bathymetric position from the raster bluertopo returns.</p>
+        <p>To cite the package, run <code>citation("bluertopo")</code>. The development version is <code>pak::pak("el-cordero/bluer-topo")</code>, and problems go to <a href="https://github.com/el-cordero/bluer-topo/issues">GitHub</a>.</p>
+      </div>
+    </div>
+    <p class="caution"><strong>Not for navigation.</strong> BlueTopo is not a nautical chart, and bluertopo does not convert vertical datums. The package is independent of NOAA and not endorsed by it. See NOAA’s <a href="https://nauticalcharts.noaa.gov/data/bluetopo.html">BlueTopo page</a> and <a href="https://nauticalcharts.noaa.gov/data/bluetopo_specs.html">specifications</a>.</p>
+  </section>
+</main>
+<script type="module" src="chart/harbor.js"></script>
+<script type="module" src="chart/picker.js"></script>
