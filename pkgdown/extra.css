@@ -232,7 +232,25 @@ body:has(.template-home) .navbar input[type="search"] { background: color-mix(in
 .picker-foot { display: flex; align-items: center; gap: 1rem; margin: 0; font-size: 0.96rem; line-height: 1.4; min-height: 4.1rem; }
 .picker-foot .button { flex: none; min-width: 7.6rem; text-align: center; }
 .map { position: relative; height: min(43rem, 82vh); }
-.map canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: pan-y; }
+.map canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.map canvas[data-mode="draw"] { cursor: crosshair; touch-action: none; }
+.map canvas[data-mode="move"] { cursor: grab; touch-action: none; }
+.map canvas[data-mode="move"]:active { cursor: grabbing; }
+.map-mode { position: absolute; left: 1.4rem; top: 2.2rem; display: flex; }
+.map-mode button { min-height: 2.6rem; padding: 0 0.85rem; border: 1px solid var(--ink); background: var(--page); color: var(--ink); font-size: 0.95rem; }
+.map-mode button + button { border-left: 0; }
+.map-mode button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
+.handles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.handles button { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; padding: 0; border: 0; background: none; pointer-events: auto; touch-action: none; }
+.handles button[hidden] { display: none; }
+.handles button::after { content: ""; position: absolute; inset: 8px; background: #fff; border: 2px solid var(--map-pick); }
+.handles :is([data-corner="nw"], [data-corner="se"]) { cursor: nwse-resize; }
+.handles :is([data-corner="ne"], [data-corner="sw"]) { cursor: nesw-resize; }
+.map .key, .map-note { pointer-events: none; user-select: none; }
+.with-touch { display: none; }
+@media (hover: none) { .with-touch { display: inline; } .with-mouse { display: none; } }
+.size-note { margin: 0.8rem 0 0; font-size: 0.96rem; line-height: 1.45; min-height: 4.4em; }
+.size-note.is-big { padding: 0.7rem 0.9rem; background: #f4d784; color: #1c3240; }
 .map-tools { position: absolute; right: 1.4rem; top: 2.2rem; display: grid; }
 .map-tools button { width: 2.6rem; height: 2.6rem; border: 1px solid var(--ink); background: var(--page); color: var(--ink); font-size: 1.35rem; line-height: 1; }
 .map-tools button + button { border-top: 0; }

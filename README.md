@@ -14,8 +14,7 @@ MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/el-c
 
 bluertopo downloads NOAA BlueTopo bathymetry for an area of interest,
 checks every file against NOAA’s published checksum, and opens the
-result as a terra raster. BlueTopo is NOAA’s compilation of the best
-available bathymetry for US waters.
+result as a terra raster. BlueTopo is NOAA’s compilation of bathymetry for US waters.
 
 BlueTopo is not for navigation. bluertopo does not convert vertical
 datums and is not affiliated with or endorsed by NOAA. See NOAA’s

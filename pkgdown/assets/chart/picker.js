@@ -1,11 +1,13 @@
-// Home page: a map of every published BlueTopo tile. Click to place an area
-// and get the bluertopo() call for it.
+// Home page: a map of every published BlueTopo tile. Draw a box and get the
+// bluertopo() call for it, with the size of the download.
 import { calm, clamp, lerp, smooth } from "../seafloor.js";
 
 const base = new URL(".", import.meta.url);
 const canvas = document.getElementById("index");
 const call = document.getElementById("call");
 const picked = document.getElementById("picked");
+const sizeNote = document.getElementById("size-note");
+const handles = [...document.querySelectorAll("#handles button")];
 const ctx = canvas.getContext("2d");
 
 const [index, land] = await Promise.all(
@@ -25,7 +27,7 @@ const tiles = index.id.map((id, k) => {
     : Array.from({ length: s.length / 2 }, (_, i) => [s[i * 2], s[i * 2 + 1]]);
   const pts = ring.map(([x, y]) => [lon(x), lat(y)]);
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
-  return { id, res: index.res[k], pts, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], whole: s.length === 4 };
+  return { id, res: index.res[k], mb: index.mb?.[k] ?? null, pts, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], whole: s.length === 4 };
 }).sort((a, b) => b.res - a.res);
 
 const coasts = land.rings.map((steps) => {
@@ -152,6 +154,13 @@ function draw() {
     ctx.strokeRect(x0, y0, x1 - x0, y1 - y0);
   }
   frameMap(W, H);
+  for (const h of handles) {
+    const [vert, side] = h.dataset.corner;
+    const x = area ? X(area[side === "w" ? 0 : 2]) : -1;
+    const y = area ? Y(my(area[vert === "s" ? 1 : 3])) : -1;
+    h.hidden = x < 4 || y < 4 || x > W - 4 || y > H - 4;
+    h.style.transform = `translate(${x}px, ${y}px)`;
+  }
 }
 
 // Chart border: alternating bars, one per interval of longitude or latitude.
@@ -185,20 +194,48 @@ function frameMap(W, H) {
   }
 }
 
-function place(lon, lat, half) {
-  const h = half * Math.cos((lat * Math.PI) / 180);
-  const digits = half < 0.08 ? 3 : 2;
-  area = [lon - half, lat - h, lon + half, lat + h].map((v) => Number(v.toFixed(digits)));
+// Set the box from two opposite corners, in any order.
+function setArea(lon0, lat0, lon1, lat1, digits = clamp(Math.ceil(Math.log10(view.k)), 1, 4)) {
+  const least = 10 ** -digits;
+  const r = (v) => Number(v.toFixed(digits));
+  const w = r(clamp(Math.min(lon0, lon1), -180, 180)), s = r(clamp(Math.min(lat0, lat1), -80, 80));
+  const e = Math.max(r(clamp(Math.max(lon0, lon1), -180, 180)), r(w + least));
+  const n = Math.max(r(clamp(Math.max(lat0, lat1), -80, 80)), r(s + least));
+  area = [w, s, e, n];
   const hits = tiles.filter((t) => touches(t, area));
   chosen = new Set(hits.map((t) => t.id));
-  const [w, s, e, n] = area;
   call.textContent = `aoi <- c(xmin = ${w}, ymin = ${s},\n         xmax = ${e}, ymax = ${n})\nbathy <- bluertopo(aoi)\nplot(bathy)`;
   const by = {};
   hits.forEach((t) => { by[t.res] = (by[t.res] || 0) + 1; });
-  const parts = Object.keys(by).map(Number).sort((a, b) => a - b).map((r) => `${by[r]} at ${r} m`);
+  const parts = Object.keys(by).map(Number).sort((p, q) => p - q).map((k) => `${by[k].toLocaleString("en-US")} at ${k} m`);
   picked.textContent = hits.length
-    ? `This box touches ${hits.length} ${hits.length === 1 ? "tile" : "tiles"}: ${parts.join(", ")}.`
-    : "No BlueTopo tiles here. Try a spot inside a coloured rectangle.";
+    ? `This box touches ${hits.length.toLocaleString("en-US")} ${hits.length === 1 ? "tile" : "tiles"}: ${parts.join(", ")}.`
+    : "No BlueTopo tiles here. Draw over a coloured rectangle.";
+  weigh(hits);
+}
+
+// Whole tiles are downloaded, then cropped, so add up the files.
+function weigh(hits) {
+  const known = hits.every((t) => t.mb !== null);
+  const mb = hits.reduce((sum, t) => sum + (t.mb ?? 0), 0);
+  const big = known ? mb >= 500 : hits.length >= 50;
+  sizeNote.hidden = !hits.length;
+  sizeNote.classList.toggle("is-big", big);
+  let text = "";
+  if (known) {
+    const amount = mb >= 1000 ? `${(mb / 1000).toFixed(mb < 10000 ? 1 : 0)} GB` : `${Math.max(1, Math.round(mb))} MB`;
+    const min = (mb * 8) / 50 / 60; // at 50 megabits a second
+    const time = min < 1 ? "under a minute" : min < 90 ? `about ${Math.round(min)} min` : `about ${Math.round(min / 60)} hours`;
+    text = `${amount} to download, ${time} at 50 Mbps. `;
+  }
+  const lead = document.createElement("strong");
+  lead.textContent = big ? "Large download. " : "";
+  sizeNote.replaceChildren(lead, `${text}Larger areas and higher-resolution data take longer to download.${big ? " Draw a smaller box to speed it up." : ""}`);
+}
+
+function place(lon, lat, half) {
+  const h = half * Math.cos((lat * Math.PI) / 180);
+  setArea(lon - half, lat - h, lon + half, lat + h, half < 0.08 ? 3 : 2);
 }
 
 function fly(to) {
@@ -232,40 +269,102 @@ document.querySelectorAll("[data-go]").forEach((button) => {
     fly(around(lon, lat, half / 2));
   });
 });
-document.getElementById("zoom-in").addEventListener("click", () => fly({ ...view, k: Math.min(view.k * 2.2, 9000) }));
-document.getElementById("zoom-out").addEventListener("click", () => fly({ ...view, k: Math.max(view.k / 2.2, fit(HOME).k * 0.8) }));
+// Zoom toward the box when it is on screen.
+function zoomBy(f) {
+  const to = { ...view, k: clamp(view.k * f, fit(HOME).k * 0.8, 9000) };
+  if (f > 1 && area) {
+    const x = (area[0] + area[2]) / 2, m = (my(area[1]) + my(area[3])) / 2;
+    if (X(x) > 0 && X(x) < size[0] && Y(m) > 0 && Y(m) < size[1]) { to.x = x; to.y = m; }
+  }
+  fly(to);
+}
+document.getElementById("zoom-in").addEventListener("click", () => zoomBy(2.2));
+document.getElementById("zoom-out").addEventListener("click", () => zoomBy(1 / 2.2));
+
+// What a drag does. On touch screens nothing is armed until a button is
+// tapped, so a swipe still scrolls the page.
+let mode = null;
+function setMode(next) {
+  mode = next;
+  canvas.dataset.mode = mode ?? "";
+  document.querySelectorAll("[data-mode]").forEach((b) => { if (b !== canvas) b.setAttribute("aria-pressed", String(b.dataset.mode === mode)); });
+}
+const touchOnly = matchMedia("(hover: none)").matches;
+document.querySelectorAll(".map-mode button").forEach((b) => {
+  b.addEventListener("click", () => setMode(touchOnly && mode === b.dataset.mode ? null : b.dataset.mode));
+});
+setMode(touchOnly ? null : "draw");
+
+const spot = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+const onScreen = () => area && X(area[0]) > 0 && X(area[2]) < size[0] && Y(my(area[3])) > 0 && Y(my(area[1])) < size[1];
+const inBox = ([x, y]) => onScreen() && x > X(area[0]) && x < X(area[2]) && y > Y(my(area[3])) && y < Y(my(area[1]));
 
 let grab = null;
 canvas.addEventListener("pointerdown", (e) => {
-  grab = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false };
-  if (e.pointerType !== "touch") canvas.setPointerCapture(e.pointerId);
+  if (!mode || e.button !== 0) return;
+  const at = spot(e);
+  flight = null;
+  grab = { at, lon: lonAt(at[0]), lat: latAt(at[1]), vx: view.x, vy: view.y, area, moved: false, does: mode === "move" ? "pan" : inBox(at) ? "shift" : "draw" };
+  canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove", (e) => {
-  if (!grab || e.pointerType === "touch") return;
-  const dx = e.clientX - grab.x, dy = e.clientY - grab.y;
-  if (Math.hypot(dx, dy) > 4) grab.moved = true;
+  const at = spot(e);
+  if (!grab) { if (mode === "draw") canvas.style.cursor = inBox(at) ? "move" : ""; return; }
+  const dx = at[0] - grab.at[0], dy = at[1] - grab.at[1];
+  if (Math.hypot(dx, dy) > 5) grab.moved = true;
   if (!grab.moved) return;
-  flight = null;
-  view.x = grab.vx - dx / view.k;
-  view.y = grab.vy + dy / view.k;
+  if (grab.does === "pan") {
+    view.x = grab.vx - dx / view.k;
+    view.y = grab.vy + dy / view.k;
+  } else if (grab.does === "shift") {
+    const [w, s, e2, n] = grab.area;
+    const lon = dx / view.k, lat = latAt(at[1]) - grab.lat;
+    setArea(w + lon, s + lat, e2 + lon, n + lat);
+  } else {
+    setArea(grab.lon, grab.lat, lonAt(clamp(at[0], 0, size[0])), latAt(clamp(at[1], 0, size[1])));
+  }
   draw();
 });
-canvas.addEventListener("pointerup", (e) => {
-  const g = grab;
+canvas.addEventListener("pointerup", () => {
+  if (touchOnly && grab?.moved && grab.does !== "pan") setMode(null);
   grab = null;
-  if (!g || g.moved || Math.hypot(e.clientX - g.x, e.clientY - g.y) > 8) return;
-  const box = canvas.getBoundingClientRect();
-  const lon = lonAt(e.clientX - box.left), lat = latAt(e.clientY - box.top);
-  if (view.k < 260) {
-    // From far out, go to where they clicked before placing a sensible area.
-    place(lon, lat, 0.06);
-    fly(around(lon, lat, 0.09));
-  } else {
-    place(lon, lat, clamp(size[1] / view.k / 9, 0.01, 0.25));
-    draw();
-  }
 });
 canvas.addEventListener("pointercancel", () => { grab = null; });
+canvas.addEventListener("dblclick", (e) => {
+  const at = spot(e);
+  fly({ x: lonAt(at[0]), y: my(latAt(at[1])), k: Math.min(view.k * 2.5, 9000) });
+});
+
+// Corner handles: drag, or focus one and use the arrow keys.
+function dragCorner(corner, lon, lat) {
+  const [w, s, e, n] = area;
+  const keepLon = corner[1] === "w" ? e : w, keepLat = corner[0] === "s" ? n : s;
+  const gap = 4 / view.k; // a corner stops at the opposite side
+  const x = corner[1] === "w" ? Math.min(lon, e - gap) : Math.max(lon, w + gap);
+  const y = corner[0] === "s" ? Math.min(lat, n - gap) : Math.max(lat, s + gap);
+  setArea(keepLon, keepLat, x, y);
+  draw();
+}
+handles.forEach((h) => {
+  const corner = h.dataset.corner;
+  let held = false;
+  h.addEventListener("pointerdown", (e) => { held = true; flight = null; h.setPointerCapture(e.pointerId); });
+  h.addEventListener("pointermove", (e) => {
+    if (!held) return;
+    const at = spot(e);
+    dragCorner(corner, lonAt(clamp(at[0], 6, size[0] - 6)), latAt(clamp(at[1], 6, size[1] - 6)));
+  });
+  for (const end of ["pointerup", "pointercancel"]) h.addEventListener(end, () => { held = false; });
+  h.addEventListener("keydown", (e) => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const by = e.shiftKey ? 30 : 6;
+    const x = X(area[corner[1] === "w" ? 0 : 2]) + step[0] * by, y = Y(my(area[corner[0] === "s" ? 1 : 3])) + step[1] * by;
+    dragCorner(corner, lonAt(x), latAt(y));
+  });
+});
+
 canvas.addEventListener("wheel", (e) => {
   if (!e.ctrlKey && !e.metaKey) return; // plain scrolling moves the page
   e.preventDefault();
@@ -286,4 +385,4 @@ draw();
 new ResizeObserver(() => { const wide = Math.abs(view.k / fit(HOME).k - 1) < 0.02; size = [canvas.clientWidth, canvas.clientHeight]; if (wide) Object.assign(view, fit(HOME)); draw(); }).observe(canvas);
 new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ["data-bs-theme"] });
 document.fonts?.ready.then(draw);
-window.pickerView = { place, view, fit, around, draw, HOME };
+window.pickerView = { place, setArea, get area() { return area; }, view, fit, around, draw, HOME };

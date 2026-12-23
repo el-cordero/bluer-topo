@@ -8,8 +8,8 @@
     </div>
 
     <div class="title-block">
-      <h1>NOAA’s best bathymetry, straight into R</h1>
-      <p class="lead">Give bluertopo an area of US water. It finds the BlueTopo tiles, downloads them, checks every file against NOAA’s checksum and hands you a terra raster.</p>
+      <h1>BlueTopo bathymetry, straight into R</h1>
+      <p class="lead">Give bluertopo an area of US water. It finds NOAA’s BlueTopo tiles, downloads them, checks every file against its checksum and hands you a terra raster.</p>
       <p class="install"><code id="install">install.packages("bluertopo")</code><button type="button" data-copy="#install">Copy</button></p>
       <p class="links"><a class="button" href="articles/get-bluetopo.html">Get started</a> <a href="reference/index.html">All functions</a></p>
     </div>
@@ -31,8 +31,8 @@
 
   <section class="picker" id="picker">
     <div class="picker-text">
-      <h2>Pick your water</h2>
-      <p>Every rectangle is a BlueTopo tile with data, coloured by resolution. Click the map, and copy the call that downloads that area.</p>
+      <h2>Got bathymetry?</h2>
+      <p>Every rectangle is a BlueTopo tile with data, coloured by resolution. <span class="with-touch">Tap “Draw a box”, then drag</span><span class="with-mouse">Drag</span> on the map to outline the area you want, and copy the call that downloads it.</p>
       <div class="places" role="group" aria-label="Go to a place">
         <button type="button" data-go="-74.02,40.69,0.10">New York Harbor</button>
         <button type="button" data-go="-81.82,24.55,0.14">Key West</button>
@@ -43,9 +43,19 @@
       </div>
       <pre><code id="call"></code></pre>
       <p class="picker-foot"><button type="button" class="button" data-copy="#call">Copy code</button> <span id="picked" aria-live="polite"></span></p>
+      <p class="size-note" id="size-note" aria-live="polite"></p>
     </div>
     <div class="map" id="map">
       <canvas id="index" role="img" aria-label="Map of BlueTopo tile footprints around the United States"></canvas>
+      <div class="handles" id="handles">
+        <button type="button" data-corner="nw" aria-label="Northwest corner of the box. Use the arrow keys to move it."></button>
+        <button type="button" data-corner="ne" aria-label="Northeast corner of the box. Use the arrow keys to move it."></button>
+        <button type="button" data-corner="sw" aria-label="Southwest corner of the box. Use the arrow keys to move it."></button>
+        <button type="button" data-corner="se" aria-label="Southeast corner of the box. Use the arrow keys to move it."></button>
+      </div>
+      <div class="map-mode" role="group" aria-label="What dragging does">
+        <button type="button" data-mode="draw" aria-pressed="true">Draw a box</button><button type="button" data-mode="move" aria-pressed="false">Move the map</button>
+      </div>
       <div class="map-tools"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button></div>
       <ul class="key"><li class="r2">2 m</li><li class="r4">4 m</li><li class="r8">8 m</li><li class="r16">16 m</li></ul>
       <p class="map-note">Tile scheme of <time id="scheme"></time></p>
