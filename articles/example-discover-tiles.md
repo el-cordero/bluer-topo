@@ -24,8 +24,8 @@ tiles <- bluertopo_tiles(
 
 | Tile ID | Resolution (m) | UTM zone | Delivery date | Intersection area (m²) | Tile intersected (%) | Selection rank | Selection | Coverage fallback | GeoTIFF URL | RAT URL |
 |:---|---:|:---|:---|---:|---:|---:|:---|:---|:---|:---|
-| BH4XD5FK | 4 | 18 | 2026-12-02 16:36:11 | 11263177 | 21.331 | 1 | Native | No | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XD5FK/BlueTopo_BH4XD5FK_20261130.tiff | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XD5FK/BlueTopo_BH4XD5FK_20261130.tiff.aux.xml |
-| BH4XC5FK | 4 | 18 | 2026-11-27 16:48:38 | 7508785 | 14.221 | 2 | Native | No | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XC5FK/BlueTopo_BH4XC5FK_20261116.tiff | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XC5FK/BlueTopo_BH4XC5FK_20261116.tiff.aux.xml |
+| BH4XC5FK | 4 | 18 | 2026-12-21 12:11:02 | 7508785 | 14.221 | 1 | Native | No | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XC5FK/BlueTopo_BH4XC5FK_20261218.tiff | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XC5FK/BlueTopo_BH4XC5FK_20261218.tiff.aux.xml |
+| BH4XD5FK | 4 | 18 | 2026-12-21 12:10:14 | 11263177 | 21.331 | 2 | Native | No | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XD5FK/BlueTopo_BH4XD5FK_20261218.tiff | noaa-ocs-nationalbathymetry-pds.s3.amazonaws.com/BlueTopo/BH4XD5FK/BlueTopo_BH4XD5FK_20261218.tiff.aux.xml |
 
 ## Coverage diagnostics
 

@@ -29,10 +29,10 @@ manifest <- bluertopo_download(
 
 | Tile ID | Asset | Source file | Status | Verification | Verified | Size (MB) | SHA-256 | Attempts |
 |:---|:---|:---|:---|:---|:---|---:|:---|---:|
-| BH4XD5FK | GeoTIFF | BlueTopo_BH4XD5FK_20261130.tiff | Reused and verified | sha256 | Yes | 4.081 | 584883b68da9 | 0 |
-| BH4XD5FK | RAT | BlueTopo_BH4XD5FK_20261130.tiff.aux.xml | Reused and verified | sha256 | Yes | 0.068 | 2daf38ba1b10 | 0 |
-| BH4XC5FK | GeoTIFF | BlueTopo_BH4XC5FK_20261116.tiff | Reused and verified | sha256 | Yes | 5.394 | 892ee7e11457 | 0 |
-| BH4XC5FK | RAT | BlueTopo_BH4XC5FK_20261116.tiff.aux.xml | Reused and verified | sha256 | Yes | 0.104 | e65fe8074c69 | 0 |
+| BH4XC5FK | GeoTIFF | BlueTopo_BH4XC5FK_20261218.tiff | Reused and verified | sha256 | Yes | 5.407 | 0497077c0c4c | 0 |
+| BH4XC5FK | RAT | BlueTopo_BH4XC5FK_20261218.tiff.aux.xml | Reused and verified | sha256 | Yes | 0.105 | b08bfe73edbf | 0 |
+| BH4XD5FK | GeoTIFF | BlueTopo_BH4XD5FK_20261218.tiff | Reused and verified | sha256 | Yes | 4.055 | 692db6e01c9f | 0 |
+| BH4XD5FK | RAT | BlueTopo_BH4XD5FK_20261218.tiff.aux.xml | Reused and verified | sha256 | Yes | 0.069 | 43f07736cdb5 | 0 |
 
 ## Reuse existing verified files
 
@@ -46,6 +46,8 @@ manifest <- bluertopo_download(
 |:---|:---|---:|
 | bluertopo-pkgdown-real-examples/downloads/new-york-harbor-upper-bay-2026-07-10/bluertopo-download-manifest.csv | Yes | 2441 |
 | bluertopo-pkgdown-real-examples/downloads/new-york-harbor-upper-bay-2026-07-10/bluertopo-download-manifest.json | Yes | 6712 |
+| downloads/new-york-harbor-upper-bay-2026-07-10/manifests/bluertopo-download-manifest-448c2027e370eac4.csv | Yes | 2441 |
+| downloads/new-york-harbor-upper-bay-2026-07-10/manifests/bluertopo-download-manifest-448c2027e370eac4.json | Yes | 6712 |
 | downloads/new-york-harbor-upper-bay-2026-07-10/manifests/bluertopo-download-manifest-70e8134f1abc930a.csv | Yes | 2441 |
 | downloads/new-york-harbor-upper-bay-2026-07-10/manifests/bluertopo-download-manifest-70e8134f1abc930a.json | Yes | 6712 |
 

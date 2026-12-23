@@ -7,10 +7,7 @@
 <title>bluertopo: NOAA BlueTopo bathymetry in R • bluertopo</title>
 <script src="lightswitch.js"></script><script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
-<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/Public_Sans-0.5.0/font.css" rel="stylesheet">
-<link href="deps/IBM_Plex_Mono-0.5.0/font.css" rel="stylesheet">
-<link href="deps/Source_Serif_4-0.5.0/font.css" rel="stylesheet">
-<link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
+<script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
 <meta property="og:title" content="bluertopo: NOAA BlueTopo bathymetry in R">
@@ -18,7 +15,9 @@
 ">
 <meta property="og:description" content="Download NOAA BlueTopo bathymetry for an area of interest, verify it against NOAA's checksums, and open it with terra.
 ">
-<meta property="og:image" content="https://el-cordero.github.io/bluer-topo/logo.png">
+<meta property="og:image" content="https://el-cordero.github.io/bluer-topo/social.jpg">
+<meta property="og:image:alt" content="New York Harbor rendered from NOAA BlueTopo tiles, with the water level lowered">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -80,114 +79,118 @@
 
   </div>
 </nav><div class="container template-home">
-<div class="row">
-  <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header">
-<img src="logo.png" class="logo" alt=""><h1 id="bluertopo">bluertopo<a class="anchor" aria-label="anchor" href="#bluertopo"></a>
-</h1>
-</div>
-<!-- badges: start -->
+<main id="main" class="chart"><section class="harbor" id="harbor"><div class="harbor-stage" aria-hidden="true">
+      <canvas id="model"></canvas><img class="harbor-poster" src="chart/poster.jpg" alt=""><div id="places"></div>
+      <p class="probe" id="probe" hidden></p>
+    </div>
 
-<p class="bt-lead">
-bluertopo downloads NOAA BlueTopo bathymetry for an area of interest, checks every file against NOAA’s published checksum, and opens the result as a terra raster.
-</p>
-<div class="bt-hero">
-<div class="figure">
-<img src="reference/figures/home-bathy-map-1.png" alt="Hillshaded BlueTopo bathymetry of Upper New York Bay with depth contours and the example-area boundary."><p class="caption">
-BlueTopo elevation for Upper New York Bay around Governors Island: 2 tiles at 4 m native resolution, downloaded and checked against NOAA’s checksums with bluertopo().
-</p>
+    <div class="title-block">
+      <div class="page-header">
+<img src="logo.png" class="logo" alt=""><h1>BlueTopo bathymetry, straight into R</h1>
 </div>
+      <p class="lead">Give bluertopo an area of US water. It finds NOAA’s BlueTopo tiles, downloads them, checks every file against its checksum and hands you a terra raster.</p>
+      <p class="install"><code id="install">install.packages("bluertopo")</code><button type="button" data-copy="#install">Copy</button></p>
+      <p class="links"><a class="button" href="articles/get-bluetopo.html">Get started</a> <a href="reference/index.html">All functions</a></p>
+    </div>
+
+    <div class="controls">
+      <div class="tide">
+        <label for="level">Drain the harbor</label>
+        <p id="level-note"><strong id="level-now">0.0 m</strong> <span id="level-wet">All under water</span></p>
+        <div class="staff"><input type="range" id="level" min="0" max="24" step="0.1" value="0" aria-describedby="level-note"></div>
+      </div>
+      <div class="layers" role="group" aria-label="BlueTopo layer">
+        <button type="button" data-layer="0" aria-pressed="true">Elevation</button>
+        <button type="button" data-layer="1" aria-pressed="false">Uncertainty</button>
+        <button type="button" data-layer="2" aria-pressed="false">Survey year</button>
+      </div>
+      <div class="layer-note" id="layer-note" aria-live="polite"></div>
+    </div>
+  </section><section class="picker" id="picker"><div class="picker-text">
+      <h2>Got bathymetry?</h2>
+      <p>Every rectangle is a BlueTopo tile with data, coloured by resolution. <span class="with-touch">Tap “Draw a box”, then drag</span><span class="with-mouse">Drag</span> on the map to outline the area you want, and copy the call that downloads it.</p>
+      <div class="places" role="group" aria-label="Go to a place">
+        <button type="button" data-go="-74.02,40.69,0.10">New York Harbor</button>
+        <button type="button" data-go="-81.82,24.55,0.14">Key West</button>
+        <button type="button" data-go="-67.04,17.93,0.14">La Parguera</button>
+        <button type="button" data-go="-76.33,36.97,0.16">Hampton Roads</button>
+        <button type="button" data-go="-90.05,28.95,0.30">Louisiana shelf</button>
+        <button type="button" data-go="">Whole coast</button>
+      </div>
+      <pre><code id="call"></code></pre>
+      <p class="picker-foot"><button type="button" class="button" data-copy="#call">Copy code</button> <span id="picked" aria-live="polite"></span></p>
+      <p class="size-note" id="size-note" aria-live="polite"></p>
+    </div>
+    <div class="map" id="map">
+      <canvas id="index" role="img" aria-label="Map of BlueTopo tile footprints around the United States"></canvas><div class="handles" id="handles">
+        <button type="button" data-corner="nw" aria-label="Northwest corner of the box. Use the arrow keys to move it."></button>
+        <button type="button" data-corner="ne" aria-label="Northeast corner of the box. Use the arrow keys to move it."></button>
+        <button type="button" data-corner="sw" aria-label="Southwest corner of the box. Use the arrow keys to move it."></button>
+        <button type="button" data-corner="se" aria-label="Southeast corner of the box. Use the arrow keys to move it."></button>
+      </div>
+      <div class="map-mode" role="group" aria-label="What dragging does">
+        <button type="button" data-mode="draw" aria-pressed="true">Draw a box</button><button type="button" data-mode="move" aria-pressed="false">Move the map</button>
+      </div>
+      <div class="map-tools">
+<button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button>
 </div>
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span><span class="st">"bluertopo"</span><span class="op">)</span></span></code></pre></div>
-<div class="section level2">
-<h2 id="example">Example<a class="anchor" aria-label="anchor" href="#example"></a>
-</h2>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://el-cordero.github.io/bluer-topo/">bluertopo</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="va">aoi</span> <span class="op">&lt;-</span> <span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/vect.html" class="external-link">vect</a></span><span class="op">(</span><span class="st">"my_area.gpkg"</span><span class="op">)</span>  <span class="co"># any polygon with a CRS</span></span>
-<span><span class="va">bathy</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/bluertopo.html">bluertopo</a></span><span class="op">(</span><span class="va">aoi</span><span class="op">)</span></span>
-<span><span class="fu">terra</span><span class="fu">::</span><span class="fu"><a href="https://rspatial.github.io/terra/reference/plot.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">bathy</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="reference/bluertopo.html">bluertopo()</a></code> finds the tiles that cover the area, downloads the source GeoTIFFs to a cache, verifies them, and returns elevation cropped to the area. Ask for <code>layers = "all"</code> to add vertical uncertainty and the contributing survey for each cell, or <code>details = TRUE</code> to also get the tile list, download records, and catalog provenance.</p>
-<table class="table">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr>
-<th align="left">Function</th>
-<th align="left">Returns</th>
-</tr></thead>
-<tbody>
-<tr>
-<td align="left"><code>bluertopo(aoi)</code></td>
-<td align="left">Elevation as a <code><a href="https://rspatial.github.io/terra/reference/SpatRaster-class.html" class="external-link">terra::SpatRaster</a></code>, or a <code>SpatRasterCollection</code> when tiles sit on different grids</td>
-</tr>
-<tr>
-<td align="left"><code>bluertopo_tiles(aoi)</code></td>
-<td align="left">The tiles that cover the area, with their resolution, date, and source links</td>
-</tr>
-<tr>
-<td align="left"><code>bluertopo_download(aoi, path)</code></td>
-<td align="left">The original files saved to <code>path</code>, with a record of each download</td>
-</tr>
-<tr>
-<td align="left"><code><a href="reference/bluertopo_tile_polygons.html">bluertopo_tile_polygons()</a></code></td>
-<td align="left">Every current BlueTopo tile footprint</td>
-</tr>
-</tbody>
-</table>
-<div class="bt-caution">
-<p><strong>Not for navigation.</strong> BlueTopo compiles the best available bathymetry from hydrographic surveys, lidar, and other sources; it is not a nautical chart. bluertopo does not convert vertical datums and is not affiliated with or endorsed by NOAA. See NOAA’s <a href="https://nauticalcharts.noaa.gov/data/bluetopo.html" class="external-link">BlueTopo page</a> and <a href="https://nauticalcharts.noaa.gov/data/bluetopo_specs.html" class="external-link">specifications</a>.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="learn-more">Learn more<a class="anchor" aria-label="anchor" href="#learn-more"></a>
-</h2>
-<p>Start with <a href="articles/get-bluetopo.html">Get started</a>. The guides cover <a href="articles/resolution-policies.html">choosing a resolution</a>, <a href="articles/downloads-cache-reproducibility.html">downloads and the cache</a>, <a href="articles/mixed-utm-collections.html">tiles in more than one UTM zone</a>, and <a href="articles/layers-rat-metadata.html">the three raster layers</a>. The <a href="articles/examples.html">worked examples</a> run each function on New York Harbor and Key West.</p>
-<p><a href="https://el-cordero.github.io/blueterra/" class="external-link">blueterra</a> computes terrain metrics such as slope, rugosity, and bathymetric position from the rasters bluertopo returns.</p>
-</div>
-</div>
-  </main><aside class="col-md-3"><div class="links">
-<h2 data-toc-skip>Links</h2>
-<ul class="list-unstyled">
-<li><a href="https://cloud.r-project.org/package=bluertopo" class="external-link">View on CRAN</a></li>
-<li><a href="https://github.com/el-cordero/bluer-topo/" class="external-link">Browse source code</a></li>
-<li><a href="https://github.com/el-cordero/bluer-topo/issues" class="external-link">Report a bug</a></li>
+      <ul class="key">
+<li class="r2">2 m</li>
+<li class="r4">4 m</li>
+<li class="r8">8 m</li>
+<li class="r16">16 m</li>
 </ul>
+<p class="map-note">Tile scheme of <time id="scheme"></time></p>
+    </div>
+  </section><section class="calls"><h2>Four functions do the work</h2>
+    <dl>
+<div>
+<dt><a href="reference/bluertopo.html"><code>bluertopo(aoi)</code></a></dt>
+<dd>Elevation as a terra raster, cropped to your area. Add <code>layers = "all"</code> for uncertainty and survey source.</dd>
 </div>
-
-<div class="license">
-<h2 data-toc-skip>License</h2>
-<ul class="list-unstyled">
-<li><a href="LICENSE.html">Full license</a></li>
-<li><small><a href="https://opensource.org/licenses/mit-license.php" class="external-link">MIT</a> + file <a href="LICENSE-text.html">LICENSE</a></small></li>
-</ul>
+      <div>
+<dt><a href="reference/bluertopo_tiles.html"><code>bluertopo_tiles(aoi)</code></a></dt>
+<dd>The tiles that cover your area, with resolution, date and links, before you download anything.</dd>
 </div>
-
-<div class="citation">
-<h2 data-toc-skip>Citation</h2>
-<ul class="list-unstyled">
-<li><a href="authors.html#citation">Citing bluertopo</a></li>
-</ul>
+      <div>
+<dt><a href="reference/bluertopo_download.html"><code>bluertopo_download(aoi, path)</code></a></dt>
+<dd>NOAA’s original files in a folder you choose, with a checksum record for each one.</dd>
 </div>
-
-<div class="developers">
-<h2 data-toc-skip>Developers</h2>
-<ul class="list-unstyled">
-<li>
-<a href="https://github.com/el-cordero" class="external-link">Elvin Cordero</a> <br><small class="roles"> Author, maintainer, copyright holder </small>   </li>
-</ul>
+      <div>
+<dt><a href="reference/bluertopo_tile_polygons.html"><code>bluertopo_tile_polygons()</code></a></dt>
+<dd>Every BlueTopo tile footprint in the country. It drew the map above.</dd>
 </div>
-
-
-
-  </aside>
+    </dl></section><section class="reading"><h2>Read further</h2>
+    <div class="reading-cols">
+      <div>
+        <h3>Guides</h3>
+        <ul>
+<li><a href="articles/get-bluetopo.html">Get started with bluertopo</a></li>
+          <li><a href="articles/resolution-policies.html">Choosing a resolution</a></li>
+          <li><a href="articles/downloads-cache-reproducibility.html">Downloads, cache, and reproducibility</a></li>
+          <li><a href="articles/mixed-utm-collections.html">Tiles in more than one UTM zone</a></li>
+          <li><a href="articles/layers-rat-metadata.html">Elevation, uncertainty, and contributor layers</a></li>
+        </ul>
 </div>
-
-
-    <footer><div class="pkgdown-footer-left">
+      <div>
+        <h3>Worked examples</h3>
+        <ul>
+<li><a href="articles/example-discover-tiles.html">Find tiles for an area</a></li>
+          <li><a href="articles/example-download-assets.html">Download and verify source files</a></li>
+          <li><a href="articles/example-extract-elevation.html">Open elevation with terra</a></li>
+          <li><a href="articles/example-resolution-policies.html">Compare resolution policies</a></li>
+          <li><a href="articles/example-mixed-grids.html">Combine tiles on different grids</a></li>
+          <li><a href="articles/example-layers-rat.html">Read contributor metadata</a></li>
+        </ul>
+</div>
+      <div>
+        <h3>After the download</h3>
+        <p><a href="https://el-cordero.github.io/blueterra/" class="external-link">blueterra</a> measures slope, rugosity and bathymetric position from the raster bluertopo returns.</p>
+        <p>To cite the package, run <code>citation("bluertopo")</code>. The development version is <code>pak::pak("el-cordero/bluer-topo")</code>, and problems go to <a href="https://github.com/el-cordero/bluer-topo/issues" class="external-link">GitHub</a>.</p>
+      </div>
+    </div>
+    <p class="caution"><strong>Not for navigation.</strong> BlueTopo is not a nautical chart, and bluertopo does not convert vertical datums. The package is independent of NOAA and not endorsed by it. See NOAA’s <a href="https://nauticalcharts.noaa.gov/data/bluetopo.html" class="external-link">BlueTopo page</a> and <a href="https://nauticalcharts.noaa.gov/data/bluetopo_specs.html" class="external-link">specifications</a>.</p>
+  </section></main><script type="module" src="chart/harbor.js"></script><script type="module" src="chart/picker.js"></script><footer><div class="pkgdown-footer-left">
   <p>Developed by <a href="https://github.com/el-cordero" class="external-link">Elvin Cordero</a>.</p>
 </div>
 

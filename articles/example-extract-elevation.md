@@ -54,10 +54,10 @@ result <- bluertopo(
 
 | Field                 | Value                                     |
 |:----------------------|:------------------------------------------|
-| Catalog               | BlueTopo_Tile_Scheme_20261218_152446.gpkg |
-| Catalog last modified | 2026-12-18T20:43:39.000Z                  |
+| Catalog               | BlueTopo_Tile_Scheme_20261223_163815.gpkg |
+| Catalog last modified | 2026-12-23T21:55:33.000Z                  |
 | Package version       | 0.0.3                                     |
-| Planned download (MB) | 9.648                                     |
+| Planned download (MB) | 9.636                                     |
 
 ## Elevation preview
 

@@ -2,6 +2,8 @@
 
 ## bluertopo 0.0.3
 
+CRAN release: 2026-12-21
+
 - Declared `curl (>= 6.0.0)` in `Imports`. URL validation uses
   [`curl::curl_parse_url()`](https://rdrr.io/pkg/curl/man/curl_parse_url.html),
   which first appeared in curl 6.0.0; with older curl versions every

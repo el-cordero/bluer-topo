@@ -27,5 +27,5 @@ cache is wanted.
 
 ``` r
 bluertopo_cache_dir()
-#> [1] "/tmp/RtmpG1KqDy/bluertopo-cache"
+#> [1] "/tmp/Rtmpi4Ymtn/bluertopo-cache"
 ```

@@ -225,6 +225,6 @@ aoi <- c(xmin = -74.045, ymin = 40.675, xmax = -73.995, ymax = 40.715)
 
 # \donttest{
 bathy <- bluertopo(aoi)
-#> Downloading BlueTopo tile scheme `BlueTopo_Tile_Scheme_20261218_152446.gpkg`.
+#> Downloading BlueTopo tile scheme `BlueTopo_Tile_Scheme_20261223_163815.gpkg`.
 # }
 ```

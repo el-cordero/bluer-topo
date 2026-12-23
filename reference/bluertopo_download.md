@@ -185,6 +185,6 @@ files <- bluertopo_download(
   aoi,
   path = file.path(tempdir(), "bluertopo-downloads")
 )
-#> Downloading BlueTopo tile scheme `BlueTopo_Tile_Scheme_20261218_152446.gpkg`.
+#> Downloading BlueTopo tile scheme `BlueTopo_Tile_Scheme_20261223_163815.gpkg`.
 # }
 ```
