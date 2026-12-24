@@ -25,3 +25,4 @@
 ^bluertopo-linkedin-showcase($|/)
 ^pkgdown-real-example-cache($|/)
 ^vignettes/pkgdown-real-example-cache($|/)
+^paper$
